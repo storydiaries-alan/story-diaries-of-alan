@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="g1" cx="30%" cy="40%" r="65%"><stop offset="0" stop-color="#e3262f" stop-opacity=".55"/><stop offset=".45" stop-color="#e3262f" stop-opacity=".12"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2"><stop offset="0" stop-color="#7a0d12"/><stop offset="1" stop-color="#7a0d12" stop-opacity="0"/></radialGradient>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="#070707"/><ellipse cx="948" cy="764" rx="593" ry="143" fill="url(#g2)" opacity="0.20" transform="rotate(-40 960 540)"/><ellipse cx="692" cy="1029" rx="794" ry="337" fill="url(#g2)" opacity="0.30" transform="rotate(2 960 540)"/><ellipse cx="1135" cy="83" rx="708" ry="151" fill="url(#g2)" opacity="0.33" transform="rotate(17 960 540)"/>
+<rect width="1920" height="1080" fill="url(#g1)"/>
+<rect width="1920" height="1080" filter="url(#n)"/>
+</svg>

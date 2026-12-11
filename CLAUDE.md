@@ -34,15 +34,57 @@ server-side requirements unless agreed with the owner).
   typography, colour, motion and interactions, then adapt (not copy) the
   ideas for this site.
 
+## Brand
+- Story Diaries of Alan: photography & content brand of **Alan Ramesh**,
+  Dubai-based Malayali photographer and digital marketer.
+- Services: Photography, Videography (source files delivered), Reel Editing
+  (delivered within hours), Digital Marketing.
+- Contact: +971 52 162 8585 (WhatsApp) · storydiariesofalan@gmail.com ·
+  instagram.com/story_diaries_of_alan
+- Colours: black base `#070707`, red text `#e3262f`, white `#f4f1ea`.
+- Fonts (Google Fonts): Bodoni Moda (display, "Story Diaries"),
+  Mrs Saint Delafield (signature, "of Alan"), Inter Tight (body).
+
 ## Structure
-_To be filled in as the site is built._
+Static site, no build step. Open `index.html` directly or via any static host.
+- `index.html`: all sections, in order: loader, nav, hero, intro, services,
+  promises, stories, showreel, edit (phone), footer, enquiry dialog.
+- `assets/css/style.css`: all styles. Breakpoints 900px and 560px.
+- `assets/js/main.js`: enquiry popup (WhatsApp/email), active states via
+  IntersectionObserver, GSAP + Lenis motion (only when `html.motion`).
+- `assets/vendor/`: GSAP 3.15.1, ScrollTrigger, Lenis 1.3.30 (vendored).
+- `assets/img/`: placeholder SVGs; `assets/video/`: showreel goes here.
+
+Design reference: Snapa template (snapa.sites.uprock.pro), decoded from the
+owner's screen recording. Patterns used: wordmark preloader → hero, red
+statement with scroll reveal, sticky media + numbered list, pinned full-bleed
+wipe slides, crossfading frames with vertical labels, sticky phone mockup with
+alternating text, full-bleed footer with large headline.
+
+## Images / media to replace (same filename, or update the path)
+| File | Where | Suggested size |
+|---|---|---|
+| `assets/img/hero-portrait.svg` | Hero portrait layer (male, B&W, side-lit, transparent PNG/WebP best) | 1600×2200 |
+| `assets/img/service-*.svg` (4) | Services sticky image | 1000×1250 |
+| `assets/img/promise-*.svg` (3) | Full-bleed slides | 1920×1080 |
+| `assets/img/story-*.svg` (4) | Stories (portraits, weddings, events, brands) | 1920×1080 |
+| `assets/img/showreel-poster.svg` | Showreel cover | 1920×1080 |
+| `assets/video/showreel.mp4` | Showreel video (button shows "Coming soon" until added) | 1080p, < 20 MB |
+| `assets/img/reel-frame.svg` | Phone screen preview | 540×960 |
+| `assets/img/footer.svg` | Footer background | 1920×1080 |
+
 
 ## Decisions log
 - 2026-12-11: Repo created and connected to Claude. Project guide added.
+- 2026-12-11: v1 one-page site built from the Snapa reference. Enquiry form
+  has no backend: it opens WhatsApp or the email app with the details
+  (works on GitHub Pages; a PHP handler can be added on Hostinger later).
+- Phone number given as +9710521628585; used as +971 52 162 8585 (leading 0
+  dropped for international format). Confirm with owner.
 
 ## Progress / next steps
-- [ ] Agree pages and content (e.g. Home, Stories, About, Contact).
-- [ ] Collect design references from the owner.
-- [ ] Build first version and preview.
+- [x] Build first version and preview.
+- [ ] Owner review; replace placeholder images and showreel.
+- [ ] Transcribe the reference video's voice notes (not done: no speech tool).
 - [ ] Enable GitHub Pages preview.
 - [ ] Connect to Hostinger and go live.
