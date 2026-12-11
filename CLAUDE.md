@@ -79,8 +79,9 @@ alternating text, full-bleed footer with large headline.
 - 2026-12-11: v1 one-page site built from the Snapa reference. Enquiry form
   has no backend: it opens WhatsApp or the email app with the details
   (works on GitHub Pages; a PHP handler can be added on Hostinger later).
-- Phone number given as +9710521628585; used as +971 52 162 8585 (leading 0
-  dropped for international format). Confirm with owner.
+- Phone confirmed by owner: +971 52 162 8585.
+- 2026-12-11: v1 approved and merged to `main`. `main` is the live branch
+  (GitHub Pages / Hostinger deploy from it).
 
 ## Progress / next steps
 - [x] Build first version and preview.
