@@ -54,6 +54,7 @@ Static site, no build step. Open `index.html` directly or via any static host.
   IntersectionObserver, GSAP + Lenis motion (only when `html.motion`).
 - `assets/vendor/`: GSAP 3.15.1, ScrollTrigger, Lenis 1.3.30 (vendored).
 - `assets/img/`: placeholder SVGs; `assets/video/`: showreel goes here.
+- `.nojekyll`: tells GitHub Pages to serve files as-is (no Jekyll build).
 
 Design reference: Snapa template (snapa.sites.uprock.pro), decoded from the
 owner's screen recording. Patterns used: wordmark preloader → hero, red
@@ -87,5 +88,5 @@ alternating text, full-bleed footer with large headline.
 - [x] Build first version and preview.
 - [ ] Owner review; replace placeholder images and showreel.
 - [ ] Transcribe the reference video's voice notes (not done: no speech tool).
-- [ ] Enable GitHub Pages preview.
+- [x] GitHub Pages enabled (main, root): https://storydiaries-alan.github.io/story-diaries-of-alan/
 - [ ] Connect to Hostinger and go live.
