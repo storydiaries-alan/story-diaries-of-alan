@@ -86,7 +86,7 @@ file with the same name or change the path in `index.html`.
 | Services: Photography / Videography / Reels / Marketing | `couple-laugh`, `couple-arches`, `baby-smile`, `baby-burj` |
 | Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers` + `promise-*.svg` |
 | Stories: Couples / Maternity / Little Ones / Portraits | `couple-canal`, `maternity-walk`, `baby-bike`, `maternity-portrait` |
-| Showreel | `assets/video/showreel.mp4` (temporary: 15 s crane/commercial clip, muted) + `photos/showreel-poster.webp` |
+| Showreel | `assets/video/showreel.mp4` (temporary: full 15.7 s crane/commercial clip, 720p 50fps H.264 CRF 28, ~0.8 MB, no audio: source audio was near-silent) + `photos/showreel-poster.webp` |
 | Phone screen / Footer | `baby-smile` / `couple-flowers` |
 
 `maternity-scan`: text on the ultrasound print is blurred for privacy.
@@ -154,6 +154,11 @@ viewfinder over stories, instant-print frames on promises.
   (owner to confirm).
 - 2026-12-12: SEO tab in admin + server-side head tags, schema, robots and
   sitemap (`index.php`). No address/hours were invented: owner fills them in.
+- 2026-12-12: Showreel no longer loops/autoplays like a GIF: poster + red
+  Play button plays the full video once with controls, pauses off-screen,
+  resets at the end. Re-encoded at 50fps (was 25) and half the file size.
+  For new videos: `ffmpeg -i in.mp4 -vf scale=-2:720 -r 50 -c:v libx264
+  -preset veryslow -crf 28 -movflags +faststart -c:a aac -b:a 96k out.mp4`.
 
 ## Progress / next steps
 - [x] Build first version and preview.

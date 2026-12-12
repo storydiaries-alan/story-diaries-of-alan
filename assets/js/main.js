@@ -27,23 +27,24 @@ function initEditSteps() {
   watchActive($$(".step"), (i) => (phone.dataset.step = i));
 }
 
-// Showreel plays muted while on screen (only with motion allowed); the button pauses or resumes it.
+// Showreel plays in full when asked, with the video controls; it pauses when scrolled away and resets at the end.
 function initShowreel() {
   const video = $(".showreel__video");
-  const button = $(".showreel__toggle");
-  let userPaused = !document.documentElement.classList.contains("motion");
-  const sync = () => (button.textContent = video.paused ? "Play" : "Pause");
-  video.addEventListener("play", sync);
-  video.addEventListener("pause", sync);
+  const button = $(".showreel__play");
   button.addEventListener("click", () => {
-    userPaused = !video.paused;
-    if (userPaused) video.pause();
-    else video.play().catch(() => {});
+    video.play();
+    video.focus();
   });
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) video.pause();
-    else if (!userPaused) video.play().catch(() => {});
-  }).observe(video);
+  video.addEventListener("play", () => {
+    button.hidden = true;
+    video.controls = true;
+  });
+  video.addEventListener("ended", () => {
+    video.controls = false;
+    video.load();
+    button.hidden = false;
+  });
+  new IntersectionObserver(([entry]) => entry.isIntersecting || video.pause()).observe(video);
 }
 
 function initEnquiry({ email, phone }) {
