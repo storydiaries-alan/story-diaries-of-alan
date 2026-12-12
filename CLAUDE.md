@@ -62,18 +62,28 @@ statement with scroll reveal, sticky media + numbered list, pinned full-bleed
 wipe slides, crossfading frames with vertical labels, sticky phone mockup with
 alternating text, full-bleed footer with large headline.
 
-## Images / media to replace (same filename, or update the path)
-| File | Where | Suggested size |
-|---|---|---|
-| `assets/img/hero-portrait.svg` | Hero portrait layer (male, B&W, side-lit, transparent PNG/WebP best) | 1600×2200 |
-| `assets/img/service-*.svg` (4) | Services sticky image | 1000×1250 |
-| `assets/img/promise-*.svg` (3) | Full-bleed slides | 1920×1080 |
-| `assets/img/story-*.svg` (4) | Stories (portraits, weddings, events, brands) | 1920×1080 |
-| `assets/img/showreel-poster.svg` | Showreel cover | 1920×1080 |
-| `assets/video/showreel.mp4` | Showreel video (button shows "Coming soon" until added) | 1080p, < 20 MB |
-| `assets/img/reel-frame.svg` | Phone screen preview | 540×960 |
-| `assets/img/footer.svg` | Footer background | 1920×1080 |
+## Photos & media
+Real photos live in `assets/img/photos/*.webp` (full size, q78) and
+`assets/img/thumbs/*.webp` (520px tall, film strip). To swap one, replace the
+file with the same name or change the path in `index.html`.
+| Where | File(s) |
+|---|---|
+| Hero portrait (still placeholder, male B&W side-lit, transparent PNG/WebP best, ~1600×2200) | `assets/img/hero-portrait.svg` |
+| Film strip after intro | `thumbs/*` (all 11) |
+| Services: Photography / Videography / Reels / Marketing | `couple-laugh`, `couple-arches`, `baby-smile`, `baby-burj` |
+| Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers` + `promise-*.svg` |
+| Stories: Couples / Maternity / Little Ones / Portraits | `couple-canal`, `maternity-walk`, `baby-bike`, `maternity-portrait` |
+| Showreel | `assets/video/showreel.mp4` (temporary: 15 s crane/commercial clip, muted) + `photos/showreel-poster.webp` |
+| Phone screen / Footer | `baby-smile` / `couple-flowers` |
 
+`maternity-scan`: text on the ultrasound print is blurred for privacy.
+
+## Visual concept: darkroom
+Photos start under red "safelight" (red multiply over grayscale) and develop
+into full colour: CSS `.dev` + `--dev` (0 → 1, registered with `@property`).
+Services develop when active; promise and story slides develop on scroll
+(GSAP); film strip frames develop on hover. Also: page film grain, camera
+viewfinder over stories, instant-print frames on promises.
 
 ## Decisions log
 - 2026-12-11: Repo created and connected to Claude. Project guide added.
@@ -84,9 +94,12 @@ alternating text, full-bleed footer with large headline.
 - 2026-12-11: v1 approved and merged to `main`. `main` is the live branch
   (GitHub Pages / Hostinger deploy from it).
 
+- 2026-12-12: v2 "darkroom" redesign with the owner's photos and video.
+
 ## Progress / next steps
 - [x] Build first version and preview.
-- [ ] Owner review; replace placeholder images and showreel.
+- [x] Real photos added (v2).
+- [ ] Hero portrait of Alan and final showreel video.
 - [ ] Transcribe the reference video's voice notes (not done: no speech tool).
 - [x] GitHub Pages enabled (main, root): https://storydiaries-alan.github.io/story-diaries-of-alan/
 - [ ] Connect to Hostinger and go live.
