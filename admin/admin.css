@@ -74,6 +74,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .list__items { display: grid; gap: .6rem; }
 .card { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
 .card .card { background: #101010; }
+.editor, .list, .list__items, .card { min-width: 0; } /* long titles truncate instead of widening the page */
 .card__head { display: flex; align-items: center; gap: .25rem; padding: .35rem .5rem .35rem .35rem; }
 .card__toggle {
   flex: 1; min-height: 44px; padding: .5rem .75rem; border: 0; background: none; text-align: left; font-weight: 600; cursor: pointer;
@@ -86,6 +87,21 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .icon:disabled { opacity: .25; cursor: default; }
 .card__body { display: grid; gap: 1rem; padding: .5rem 1rem 1.2rem; border-top: 1px solid var(--line); }
 .btn--add { justify-self: start; border-style: dashed; }
+.field__label { display: flex; justify-content: space-between; gap: 1rem; }
+.count { font-variant-numeric: tabular-nums; }
+.count.is-over { color: #f0b429; }
+.field .hint { font-size: .8rem; }
+.group { display: grid; gap: .25rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+/* SEO: Google result preview */
+.serp { display: grid; gap: .2rem; padding: 1.1rem 1.25rem; border-radius: 14px; background: #fff; color: #4d5156; font: 14px/1.45 Arial, sans-serif; }
+.serp small { color: #70757a; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.serp__url { color: #202124; }
+.serp__title { color: #1a0dab; font-size: 20px; line-height: 1.3; }
+.serp__note { color: #c5221f; }
+.serp__note:empty { display: none; }
+.serp__links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .4rem; padding-top: .6rem; border-top: 1px solid #e5e5e5; color: #70757a; font-size: 13px; }
+.serp__links a { color: #1a0dab; }
 .picker { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: .75rem; align-items: center; }
 .picker img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: var(--line); }
 

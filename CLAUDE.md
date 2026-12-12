@@ -13,8 +13,9 @@ developer taking over must read it first and keep it updated.
 2. Next: GitHub Pages for public preview links.
 3. Final: connect this repo to **Hostinger** (hPanel → Git) and go live.
 
-Keep the site deployable as-is on all three (static files, relative paths, no
-server-side requirements unless agreed with the owner).
+Keep the site deployable as-is on all three (static files, relative paths).
+PHP (admin, SEO output) is optional extra on Hostinger; the site must still
+work without it.
 
 ## Working rules (apply to every task)
 - **Browser-only workflow.** Never connect to or use the owner's computer,
@@ -61,6 +62,9 @@ No build step. Needs a web server (fetch + ES modules), not file://.
 - `assets/js/main.js` (module): loads + renders content, then enquiry popup
   (WhatsApp/email from content), active states, GSAP + Lenis motion.
 - `admin/`, `api/`: admin panel (see below).
+- `index.php` + `.htaccess` (Hostinger only): serves `index.html` with the
+  `<!--SEO-->…<!--/SEO-->` head block replaced by tags from Admin → SEO, and
+  answers `robots.txt` / `sitemap.xml`. Static hosts use the block as-is.
 - `assets/vendor/`: GSAP 3.15.1, ScrollTrigger, Lenis 1.3.30 (vendored).
 - `assets/img/`: placeholder SVGs; `assets/video/`: showreel goes here.
 - `.nojekyll`: tells GitHub Pages to serve files as-is (no Jekyll build).
@@ -108,6 +112,27 @@ the Claude preview, which show the default content).
 - Tested locally with `php -S` + Playwright: login, forced change, edit,
   add/remove/undo/reorder, save, reset link (one-time), lockout.
 
+## SEO (Admin → SEO tab, content key `seo`)
+Output built in `api/seo.php`, served by `index.php` (Hostinger only):
+- Title (60-char counter), meta description (160), robots index/noindex,
+  canonical + `og:url` from "Website address" (falls back to the server name).
+- Open Graph + Twitter card (share title/text/image, `en_AE`).
+- JSON-LD `@graph`: `WebSite` + `LocalBusiness` (name, founder, address,
+  geo, areaServed, priceRange, opening hours, sameAs = Instagram + profiles,
+  phone/email from Contact, `hasOfferCatalog` generated from Categories and
+  sub-categories). Empty values are left out.
+- Google / Bing verification codes, GA4 and Meta Pixel IDs.
+- `robots.txt` (Sitemap line only when indexing is on), `sitemap.xml` with
+  lastmod (last save) and an image sitemap of all chosen photos.
+- Safety: every SEO value has a strict pattern (`SEO_RULES` in `api/lib.php`,
+  checked on save, IDs re-checked on output); all output escaped, JSON-LD
+  with `JSON_HEX_TAG`. API responses send `X-Robots-Tag: noindex`.
+- Admin shows a live Google result preview and, once the address is set,
+  links to Google's Rich Results Test and the sitemap.
+- After go-live: set Website address, add the site in Google Search Console
+  (paste the code), submit `sitemap.xml`, create a Google Business Profile
+  and add its link under Other profiles.
+
 ## Visual concept: darkroom
 Photos start under red "safelight" (red multiply over grayscale) and develop
 into full colour: CSS `.dev` + `--dev` (0 → 1, registered with `@property`).
@@ -127,6 +152,8 @@ viewfinder over stories, instant-print frames on promises.
 - 2026-12-12: v3 Deco font, sub-categories, all text from content file,
   PHP admin panel. Login email defaulted to storydiariesofalan@gmail.com
   (owner to confirm).
+- 2026-12-12: SEO tab in admin + server-side head tags, schema, robots and
+  sitemap (`index.php`). No address/hours were invented: owner fills them in.
 
 ## Progress / next steps
 - [x] Build first version and preview.
@@ -135,3 +162,4 @@ viewfinder over stories, instant-print frames on promises.
 - [ ] Transcribe the reference video's voice notes (not done: no speech tool).
 - [x] GitHub Pages enabled (main, root): https://storydiaries-alan.github.io/story-diaries-of-alan/
 - [ ] Connect to Hostinger and go live; then log in to /admin/ and set a password.
+- [ ] After go-live: fill Admin → SEO (address, hours, Search Console code).

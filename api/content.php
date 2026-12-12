@@ -1,14 +1,9 @@
 <?php
 require __DIR__ . '/lib.php';
 
-const DEFAULT_CONTENT = __DIR__ . '/../data/content.default.json';
 const PHOTO_DIR = 'assets/img/photos';
 const PHOTO_PATTERN = '#^assets/img/photos/[\w-]+\.(webp|jpe?g|png)$#';
-
-function default_content(): array
-{
-    return json_decode((string) file_get_contents(DEFAULT_CONTENT), true);
-}
+const PROFILE_PATTERN = '#^https://[^\s"\'<>]{4,300}$#';
 
 // Allows only nested arrays and short strings; photos must be files in assets/img/photos.
 function validate(mixed $value, string $key = '', int $depth = 0): void
@@ -30,6 +25,28 @@ function validate(mixed $value, string $key = '', int $depth = 0): void
     }
 }
 
+function validate_seo(mixed &$seo): void
+{
+    if (!is_array($seo)) {
+        fail(400, 'SEO settings are missing. Please reload the page and try again.');
+    }
+    if (($seo['siteUrl'] ?? '') !== '') {
+        $seo['siteUrl'] = rtrim($seo['siteUrl'], '/') . '/';
+    }
+    foreach (SEO_RULES as $path => [$pattern, $message]) {
+        $value = array_reduce(explode('.', $path), fn ($v, $k) => is_array($v) ? ($v[$k] ?? null) : null, $seo);
+        if (!is_string($value) || !preg_match($pattern, $value)) {
+            fail(400, "SEO: $message");
+        }
+    }
+    foreach ((array) ($seo['profiles'] ?? []) as $profile) {
+        $url = is_array($profile) ? ($profile['url'] ?? null) : null;
+        if (!is_string($url) || !preg_match(PROFILE_PATTERN, $url)) {
+            fail(400, 'SEO: every profile link must start with https://');
+        }
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     if (isset($_GET['photos'])) {
         $photos = array_values(array_filter(
@@ -38,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         ));
         respond(array_map(fn ($name) => PHOTO_DIR . "/$name", $photos));
     }
-    respond(read_store('content') ?? default_content());
+    respond(site_content());
 }
 
 start_session();
@@ -57,5 +74,6 @@ if (!is_array($content) || array_diff_key(default_content(), $content)) {
     fail(400, 'Content is incomplete. Please reload the page and try again.');
 }
 validate($content);
+validate_seo($content['seo']);
 write_store('content', $content);
 respond(['ok' => true]);

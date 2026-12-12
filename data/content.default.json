@@ -168,5 +168,37 @@
   "enquiry": {
     "title": "Tell us your",
     "highlight": "story"
+  },
+  "seo": {
+    "siteUrl": "",
+    "title": "Story Diaries of Alan | Photography & Videography in Dubai",
+    "description": "Wedding, maternity, baby and event photography, videography and reels delivered within hours in Dubai, UAE, by Alan Ramesh. Source files included.",
+    "index": "yes",
+    "shareTitle": "",
+    "shareText": "",
+    "image": "assets/img/photos/couple-flowers.webp",
+    "twitter": "",
+    "business": {
+      "name": "Story Diaries of Alan",
+      "alternateName": "Story Diaries",
+      "founder": "Alan Ramesh",
+      "street": "",
+      "city": "Dubai",
+      "region": "Dubai",
+      "postalCode": "",
+      "country": "AE",
+      "lat": "",
+      "lng": "",
+      "areaServed": "Dubai, Sharjah, Abu Dhabi, Ajman, United Arab Emirates",
+      "priceRange": "",
+      "days": "",
+      "opens": "",
+      "closes": ""
+    },
+    "profiles": [],
+    "google": "",
+    "bing": "",
+    "ga4": "",
+    "pixel": ""
   }
 }

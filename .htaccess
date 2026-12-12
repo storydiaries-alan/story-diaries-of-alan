@@ -1,0 +1,5 @@
+# Hostinger (Apache): serve the home page through index.php so the SEO tags from the admin are in the HTML.
+DirectoryIndex index.php index.html
+RewriteEngine On
+RewriteRule ^robots\.txt$ index.php?seo=robots [L]
+RewriteRule ^sitemap\.xml$ index.php?seo=sitemap [L]

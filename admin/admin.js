@@ -8,6 +8,7 @@ const el = (tag, props = {}, ...children) => {
 
 // What the editor shows. `key` is a path in the content file; lists hold items with their own fields.
 const FOCUS = [["20", "Top"], ["35", "Upper"], ["50", "Middle"], ["65", "Lower"], ["80", "Bottom"]];
+const DAYS = [["", "Not shown"], ["Mo-Su", "Every day"], ["Mo-Sa", "Monday to Saturday"], ["Mo-Fr", "Monday to Friday"], ["Su-Th", "Sunday to Thursday"]];
 const SUB = { item: "sub-category", titleKey: "title", fields: [{ key: "title", label: "Name" }, { key: "text", label: "Sub text", type: "textarea" }] };
 const SCHEMA = [
   { id: "general", label: "Hero & intro", fields: [
@@ -68,6 +69,43 @@ const SCHEMA = [
     { key: "nav.showreel", label: "Menu: Showreel" },
     { key: "nav.contact", label: "Menu: Contact" },
     { key: "nav.enquiry", label: "Menu: Enquiry button" },
+  ] },
+  { id: "seo", label: "SEO", fields: [
+    { type: "preview" },
+    { type: "heading", label: "Google search", hint: "Used on the live site (Hostinger): page title, description, canonical link, robots.txt and sitemap.xml." },
+    { key: "seo.siteUrl", label: "Website address", input: "url", placeholder: "https://storydiariesofalan.com/", hint: "Fill in once the domain is live. Every link Google and social apps see starts with this." },
+    { key: "seo.title", label: "Page title", max: 60, hint: "Under 60 characters. Main keywords first, brand name included." },
+    { key: "seo.description", label: "Meta description", type: "textarea", max: 160, hint: "About 150–160 characters that make people want to click." },
+    { key: "seo.index", label: "Show in search engines", type: "select", options: [["yes", "Yes, Google may show the site"], ["no", "No, hide the site (noindex)"]] },
+    { type: "heading", label: "Link sharing", hint: "The card shown when the site is shared on WhatsApp, Instagram, Facebook or X. Empty fields reuse the Google title and description." },
+    { key: "seo.shareTitle", label: "Share title (optional)", max: 70 },
+    { key: "seo.shareText", label: "Share text (optional)", type: "textarea", max: 200 },
+    { key: "seo.image", label: "Share image", type: "image" },
+    { key: "seo.twitter", label: "X (Twitter) username (optional)", placeholder: "@username" },
+    { type: "heading", label: "Business details (schema)", hint: "Structured data that tells Google who you are, where you work and what you offer. Contact details come from Contact & menu, services from Categories." },
+    { key: "seo.business.name", label: "Business name" },
+    { key: "seo.business.alternateName", label: "Other name (optional)" },
+    { key: "seo.business.founder", label: "Founder" },
+    { key: "seo.business.street", label: "Street address (optional)" },
+    { key: "seo.business.city", label: "City" },
+    { key: "seo.business.region", label: "Emirate / region" },
+    { key: "seo.business.postalCode", label: "PO Box / postal code (optional)" },
+    { key: "seo.business.country", label: "Country code", placeholder: "AE" },
+    { key: "seo.business.lat", label: "Latitude (optional)", placeholder: "25.2048", hint: "In Google Maps, right-click your place: the first number is latitude, the second longitude." },
+    { key: "seo.business.lng", label: "Longitude (optional)", placeholder: "55.2708" },
+    { key: "seo.business.areaServed", label: "Areas served (comma separated)" },
+    { key: "seo.business.priceRange", label: "Price range (optional)", placeholder: "AED 500 – 5,000" },
+    { key: "seo.business.days", label: "Working days", type: "select", options: DAYS },
+    { key: "seo.business.opens", label: "Opens at", input: "time" },
+    { key: "seo.business.closes", label: "Closes at", input: "time" },
+    { key: "seo.profiles", label: "Other profiles: Facebook, YouTube, Google Business… (Instagram is added automatically)", type: "list", item: "profile", titleKey: "url", fields: [
+      { key: "url", label: "Profile link", input: "url", placeholder: "https://" },
+    ] },
+    { type: "heading", label: "Verification & tracking", hint: "Paste only the code or ID, not the whole tag. Leave empty if not used." },
+    { key: "seo.google", label: "Google Search Console code", placeholder: "from content=\"…\"" },
+    { key: "seo.bing", label: "Bing Webmaster code" },
+    { key: "seo.ga4", label: "Google Analytics 4 ID", placeholder: "G-XXXXXXXXXX" },
+    { key: "seo.pixel", label: "Meta Pixel ID", placeholder: "Digits only" },
   ] },
 ];
 
@@ -230,10 +268,38 @@ function renderEditor() {
 
 function renderFields(fields, obj) {
   const frag = document.createDocumentFragment();
-  fields.forEach((field) => frag.append(field.type === "list" ? renderList(field, getPath(obj, field.key)) : renderInput(field, obj)));
+  const render = { list: (f) => renderList(f, getPath(obj, f.key)), heading: renderHeading, preview: renderPreview };
+  fields.forEach((field) => frag.append((render[field.type] || renderInput)(field, obj)));
   return frag;
 }
 
+const renderHeading = (field) => el("div", { className: "group" }, el("h2", { textContent: field.label }), el("p", { className: "hint", textContent: field.hint }));
+
+// Google result preview for the SEO tab; refreshed on every edit.
+function renderPreview() {
+  const seo = state.content.seo;
+  const cut = (text, max) => (text.length > max ? `${text.slice(0, max - 1).trim()}…` : text);
+  const parts = ["url", "title", "text", "note"].map((part) => el("span", { className: `serp__${part}` }));
+  const links = el("p", { className: "serp__links" });
+  const box = el("div", { className: "serp" }, el("small", { textContent: "Google preview" }), ...parts, links);
+  box.refresh = () => {
+    const live = /^https?:\/\/[^\s/]+/.test(seo.siteUrl);
+    const url = live ? seo.siteUrl.replace(/\/?$/, "/") : "";
+    const [domain, title, text, note] = parts;
+    domain.textContent = (url || "your-domain.com").replace(/^https?:\/\//, "").replace(/\/$/, "");
+    title.textContent = cut(seo.title, 60);
+    text.textContent = cut(seo.description, 160);
+    note.textContent = seo.index === "no" ? "Hidden from search engines (noindex)." : "";
+    links.replaceChildren(...(live
+      ? [["Test structured data", `https://search.google.com/test/rich-results?url=${encodeURIComponent(url)}`], ["Open sitemap.xml", `${url}sitemap.xml`]]
+          .map(([label, href]) => el("a", { href, textContent: label, target: "_blank", rel: "noopener" }))
+      : ["Add the website address to get the test links."]));
+  };
+  box.refresh();
+  return box;
+}
+
+let hintId = 0;
 function renderInput(field, obj, onTitle) {
   const value = getPath(obj, field.key) ?? "";
   const update = (v) => {
@@ -256,10 +322,23 @@ function renderInput(field, obj, onTitle) {
     });
     return el("label", { className: "field field--image" }, el("span", { textContent: field.label }), el("span", { className: "picker" }, preview, control));
   } else {
-    control = el("input", { value, type: field.input || "text" });
+    control = el("input", { value, type: field.input || "text", placeholder: field.placeholder || "" });
   }
-  control.addEventListener(field.type === "select" ? "change" : "input", () => update(control.value));
-  return el("label", { className: "field" }, el("span", { textContent: field.label }), control);
+  const counter = el("span", { className: "count" });
+  const count = () => {
+    counter.textContent = `${control.value.length} / ${field.max}`;
+    counter.classList.toggle("is-over", control.value.length > field.max);
+  };
+  control.addEventListener(field.type === "select" ? "change" : "input", () => {
+    update(control.value);
+    if (field.max) count();
+  });
+  if (field.max) count();
+  const label = el("label", { className: "field" }, el("span", { className: "field__label" }, field.label, field.max ? counter : ""), control);
+  if (!field.hint) return label;
+  const hint = el("p", { className: "hint", id: `hint-${++hintId}`, textContent: field.hint });
+  control.setAttribute("aria-describedby", hint.id);
+  return el("div", { className: "field" }, label, hint);
 }
 
 function newItem(fields) {
@@ -351,6 +430,7 @@ async function save() {
 }
 
 $('[data-action="save"]').addEventListener("click", save);
+["input", "change"].forEach((type) => $(".editor").addEventListener(type, () => $(".serp")?.refresh()));
 $('[data-action="password"]').addEventListener("click", () => showAuth("change"));
 $('[data-action="logout"]').addEventListener("click", async () => {
   if (isDirty() && !confirm("You have unsaved changes. Log out anyway?")) return;

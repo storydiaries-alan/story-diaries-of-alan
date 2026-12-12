@@ -9,6 +9,23 @@ const LOCKOUT_SECONDS = 900;
 const RESET_TTL = 3600;
 const RESET_COOLDOWN = 120;
 const STORE_GUARD = "<?php exit; ?>\n"; // stored files print nothing if requested over HTTP
+const DEFAULT_CONTENT = __DIR__ . '/../data/content.default.json';
+// SEO values go into page tags and scripts, so each must have an exact shape.
+const SEO_RULES = [
+    'siteUrl' => ['#^(https?://[a-z0-9.-]+(:\d+)?(/[\w.~-]+)*/)?$#i', 'Website address should look like https://storydiariesofalan.com/'],
+    'index' => ['#^(yes|no)$#', 'Choose whether Google may show the site.'],
+    'twitter' => ['#^(@?\w{1,15})?$#', 'X (Twitter) username should look like @storydiaries.'],
+    'business.country' => ['#^[A-Z]{2}$#', 'Country should be a 2-letter code, e.g. AE.'],
+    'business.lat' => ['#^(-?\d{1,2}(\.\d{1,8})?)?$#', 'Latitude should be a number like 25.2048.'],
+    'business.lng' => ['#^(-?\d{1,3}(\.\d{1,8})?)?$#', 'Longitude should be a number like 55.2708.'],
+    'business.days' => ['#^(|Mo-Su|Mo-Sa|Mo-Fr|Su-Th)$#', 'Choose the working days from the list.'],
+    'business.opens' => ['#^(([01]\d|2[0-3]):[0-5]\d)?$#', 'Opening time should look like 09:00.'],
+    'business.closes' => ['#^(([01]\d|2[0-3]):[0-5]\d)?$#', 'Closing time should look like 21:00.'],
+    'google' => ['#^[\w-]{0,100}$#', 'Google verification: paste only the code from content="...".'],
+    'bing' => ['#^[\w-]{0,100}$#', 'Bing verification: paste only the code from content="...".'],
+    'ga4' => ['#^(G-[A-Z0-9]{4,15})?$#', 'Google Analytics ID should look like G-XXXXXXXXXX.'],
+    'pixel' => ['#^(\d{6,20})?$#', 'Meta Pixel ID should contain only digits.'],
+];
 
 function config(string $key): mixed
 {
@@ -17,11 +34,23 @@ function config(string $key): mixed
     return $config[$key];
 }
 
+function default_content(): array
+{
+    return json_decode((string) file_get_contents(DEFAULT_CONTENT), true);
+}
+
+// Saved content over the defaults, so sections added later always exist.
+function site_content(): array
+{
+    return array_replace(default_content(), read_store('content') ?? []);
+}
+
 function respond(mixed $data, int $status = 200): never
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex');
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
