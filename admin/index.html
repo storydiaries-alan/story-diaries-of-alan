@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Story Diaries of Alan</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Inter+Tight:wght@400..600&family=Mrs+Saint+Delafield&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Login, forgot, reset and change-password screens -->
+  <main class="auth" hidden>
+    <div class="auth__card">
+      <p class="brand">Story Diaries <span class="sign">of Alan</span></p>
+
+      <form data-view="login">
+        <h1>Admin login</h1>
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="pw__toggle">Show</button></span></label>
+        <button class="btn btn--primary" type="submit">Log in</button>
+        <button class="link" type="button" data-go="forgot">Forgot password?</button>
+      </form>
+
+      <form data-view="forgot">
+        <h1>Forgot password</h1>
+        <p class="hint">Enter the admin email. We'll send a link to choose a new password.</p>
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <button class="btn btn--primary" type="submit">Send reset link</button>
+        <button class="link" type="button" data-go="login">Back to login</button>
+      </form>
+
+      <form data-view="reset">
+        <h1>Choose a new password</h1>
+        <label>New password<span class="pw"><input name="password" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="pw__toggle">Show</button></span></label>
+        <label>Repeat new password<input name="confirm" type="password" autocomplete="new-password" required></label>
+        <p class="hint">At least 10 characters.</p>
+        <button class="btn btn--primary" type="submit">Save password</button>
+      </form>
+
+      <form data-view="change">
+        <h1>Change password</h1>
+        <p class="hint" data-forced>For security, replace the temporary password with your own before you continue.</p>
+        <label>Current password<span class="pw"><input name="current" type="password" autocomplete="current-password" required><button type="button" class="pw__toggle">Show</button></span></label>
+        <label>New password<span class="pw"><input name="password" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="pw__toggle">Show</button></span></label>
+        <label>Repeat new password<input name="confirm" type="password" autocomplete="new-password" required></label>
+        <p class="hint">At least 10 characters.</p>
+        <button class="btn btn--primary" type="submit">Save password</button>
+        <button class="link" type="button" data-cancel>Cancel</button>
+      </form>
+
+      <p class="auth__msg" role="alert"></p>
+    </div>
+  </main>
+
+  <!-- Content editor -->
+  <div class="app" hidden>
+    <header class="bar">
+      <p class="brand">Story Diaries <span class="sign">of Alan</span></p>
+      <span class="bar__status" aria-live="polite"></span>
+      <div class="bar__actions">
+        <a class="btn" href="../" target="_blank" rel="noopener">View site</a>
+        <button class="btn" type="button" data-action="password">Password</button>
+        <button class="btn" type="button" data-action="logout">Log out</button>
+        <button class="btn btn--primary" type="button" data-action="save" disabled>Save changes</button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Sections"></nav>
+    <main class="editor"></main>
+  </div>
+
+  <p class="notice" hidden>The admin panel needs the PHP server on Hostinger. It cannot run on GitHub Pages or in a preview.</p>
+  <div class="toast" role="status" aria-live="polite" hidden><span></span><button type="button" hidden></button></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

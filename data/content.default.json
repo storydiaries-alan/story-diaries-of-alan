@@ -1,0 +1,172 @@
+{
+  "nav": {
+    "services": "Services",
+    "stories": "Stories",
+    "showreel": "Showreel",
+    "contact": "Contact",
+    "enquiry": "Enquiry"
+  },
+  "hero": {
+    "location": "Dubai, UAE",
+    "role": "Photographer & Digital Marketer",
+    "tagline": "Every frame is a page. Every client, a new chapter."
+  },
+  "intro": {
+    "text": "Story Diaries of Alan is the photography and content creation brand of Alan Ramesh, a Dubai-based Malayali photographer and digital marketer turning real moments into stories people remember.",
+    "note": "Photography · Videography · Reel Editing · Digital Marketing"
+  },
+  "services": {
+    "label": "What we do",
+    "items": [
+      {
+        "title": "Photography",
+        "text": "Portraits, weddings, celebrations and brand shoots across Dubai and the UAE.",
+        "perk": "Edited photos + original source files delivered",
+        "image": "assets/img/photos/couple-laugh.webp",
+        "subs": [
+          {
+            "title": "Pre & Post Wedding",
+            "text": "Save-the-dates and after-wedding stories at Dubai's most cinematic locations."
+          },
+          {
+            "title": "Wedding",
+            "text": "Every ritual, emotion and candid moment of your big day, documented in full."
+          },
+          {
+            "title": "Maternity & Valakappu",
+            "text": "Graceful maternity portraits and traditional Valakappu ceremonies, beautifully captured."
+          },
+          {
+            "title": "Cake Smash",
+            "text": "Playful first-birthday cake smash sessions full of colour and giggles."
+          },
+          {
+            "title": "Birthday",
+            "text": "Birthday parties and milestone celebrations for every age."
+          }
+        ]
+      },
+      {
+        "title": "Videography",
+        "text": "Cinematic films for weddings, events and brands, shot and graded with a storyteller's eye.",
+        "perk": "Final film + full source footage delivered",
+        "image": "assets/img/photos/couple-arches.webp",
+        "subs": [
+          {
+            "title": "Corporate Videography",
+            "text": "Brand films, interviews and on-site coverage for businesses and projects."
+          },
+          {
+            "title": "Events",
+            "text": "Multi-camera coverage, from launches and conferences to private celebrations."
+          },
+          {
+            "title": "Reels",
+            "text": "Short vertical videos shot and edited for Instagram, TikTok and Shorts."
+          },
+          {
+            "title": "Mobile Videography",
+            "text": "Fast, lightweight mobile shoots for quick, social-ready content."
+          }
+        ]
+      },
+      {
+        "title": "Reel Editing",
+        "text": "Trend-ready reels cut to the beat, colour graded and captioned for Instagram, TikTok and Shorts.",
+        "perk": "Reels delivered within hours",
+        "image": "assets/img/photos/baby-smile.webp",
+        "subs": []
+      },
+      {
+        "title": "Digital Marketing",
+        "text": "Content strategy, Instagram growth and campaigns that turn views into real enquiries.",
+        "perk": "Planned content that works for your brand",
+        "image": "assets/img/photos/baby-burj.webp",
+        "subs": []
+      }
+    ]
+  },
+  "promises": [
+    {
+      "title": "Reels in Hours",
+      "text": "Shot today, posted today. Edited reels delivered within hours, not weeks.",
+      "image": "assets/img/photos/baby-birthday.webp",
+      "alt": "A first-birthday shoot under the Burj Khalifa"
+    },
+    {
+      "title": "Source Files Included",
+      "text": "You own your story. Raw photos and video source files are handed over with every project.",
+      "image": "assets/img/photos/maternity-scan.webp",
+      "alt": "A couple holding their baby's first scan"
+    },
+    {
+      "title": "Stories that Sell",
+      "text": "Content planned with digital marketing in mind, so every frame works for your brand.",
+      "image": "assets/img/photos/couple-flowers.webp",
+      "alt": "A couple laughing in front of a flower sculpture"
+    }
+  ],
+  "stories": {
+    "title": "Stories",
+    "items": [
+      {
+        "label": "Couples",
+        "image": "assets/img/photos/couple-canal.webp",
+        "alt": "A couple by the water in Dubai",
+        "focus": "35"
+      },
+      {
+        "label": "Maternity",
+        "image": "assets/img/photos/maternity-walk.webp",
+        "alt": "Maternity shoot on the beach",
+        "focus": "40"
+      },
+      {
+        "label": "Little Ones",
+        "image": "assets/img/photos/baby-bike.webp",
+        "alt": "Toddler on a balance bike in front of the Burj Khalifa",
+        "focus": "80"
+      },
+      {
+        "label": "Portraits",
+        "image": "assets/img/photos/maternity-portrait.webp",
+        "alt": "Maternity portrait by the sea",
+        "focus": "45"
+      }
+    ]
+  },
+  "showreel": {
+    "title": "Showreel",
+    "text": "Cinematic motion for brands, events and people. A glimpse of our commercial work."
+  },
+  "editing": {
+    "caption": "Little Moments ✦",
+    "steps": [
+      {
+        "title": "Cut to the Beat",
+        "text": "Every clip trimmed to the music, every transition timed for the scroll."
+      },
+      {
+        "title": "Colour that Feels",
+        "text": "Cinematic grading that keeps skin true and gives your story a signature mood."
+      },
+      {
+        "title": "Delivered within Hours",
+        "text": "Captioned, exported in 9:16 and in your inbox the same day, with source files on request."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let's write your",
+    "highlight": "story",
+    "button": "Make an enquiry",
+    "phone": "+971 52 162 8585",
+    "email": "storydiariesofalan@gmail.com",
+    "instagram": "story_diaries_of_alan",
+    "location": "Dubai, UAE"
+  },
+  "enquiry": {
+    "title": "Tell us your",
+    "highlight": "story"
+  }
+}

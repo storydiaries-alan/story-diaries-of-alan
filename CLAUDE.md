@@ -37,21 +37,30 @@ server-side requirements unless agreed with the owner).
 ## Brand
 - Story Diaries of Alan: photography & content brand of **Alan Ramesh**,
   Dubai-based Malayali photographer and digital marketer.
-- Services: Photography, Videography (source files delivered), Reel Editing
-  (delivered within hours), Digital Marketing.
+- Categories (editable in admin): Photography (Pre & Post Wedding, Wedding,
+  Maternity & Valakappu, Cake Smash, Birthday), Videography (Corporate
+  Videography, Events, Reels, Mobile Videography), Reel Editing (delivered
+  within hours), Digital Marketing. Photo/video source files are delivered.
 - Contact: +971 52 162 8585 (WhatsApp) · storydiariesofalan@gmail.com ·
   instagram.com/story_diaries_of_alan
 - Colours: black base `#070707`, red text `#e3262f`, white `#f4f1ea`.
-- Fonts (Google Fonts): Bodoni Moda (display, "Story Diaries"),
-  Mrs Saint Delafield (signature, "of Alan"), Inter Tight (body).
+- Fonts (Google Fonts): **Poiret One** for all display text (owner asked for
+  Instagram's "Deco" font; it is not downloadable, Poiret One is the closest
+  free Art Deco match; no italics, it has none), Mrs Saint Delafield
+  (signature, "of Alan"), Inter Tight (body).
 
 ## Structure
-Static site, no build step. Open `index.html` directly or via any static host.
-- `index.html`: all sections, in order: loader, nav, hero, intro, services,
-  promises, stories, showreel, edit (phone), footer, enquiry dialog.
+No build step. Needs a web server (fetch + ES modules), not file://.
+- `index.html`: layout only, in order: loader, nav, hero, intro, film strip,
+  services, promises, stories, showreel, edit (phone), footer, enquiry dialog.
+  Text comes from the content file: `data-c="path"` elements and `<template>`
+  lists, filled by `assets/js/render.js` (always via textContent).
+- `data/content.default.json`: all site text, categories, sub-categories and
+  photo choices. Default/fallback content; the admin saves edits elsewhere.
 - `assets/css/style.css`: all styles. Breakpoints 900px and 560px.
-- `assets/js/main.js`: enquiry popup (WhatsApp/email), active states via
-  IntersectionObserver, GSAP + Lenis motion (only when `html.motion`).
+- `assets/js/main.js` (module): loads + renders content, then enquiry popup
+  (WhatsApp/email from content), active states, GSAP + Lenis motion.
+- `admin/`, `api/`: admin panel (see below).
 - `assets/vendor/`: GSAP 3.15.1, ScrollTrigger, Lenis 1.3.30 (vendored).
 - `assets/img/`: placeholder SVGs; `assets/video/`: showreel goes here.
 - `.nojekyll`: tells GitHub Pages to serve files as-is (no Jekyll build).
@@ -78,6 +87,27 @@ file with the same name or change the path in `index.html`.
 
 `maternity-scan`: text on the ultrasound print is blurred for privacy.
 
+## Admin panel (`/admin/`)
+PHP 8 + flat files, no database. Works on Hostinger only (not GitHub Pages or
+the Claude preview, which show the default content).
+- Login email: `admin_email` in `api/config.php`. First login uses a temporary
+  password (only its bcrypt hash is in config) and forces a new password.
+- Forgot password: emails a one-time link (1 h) via PHP `mail()`. Set
+  `site_url` in `api/config.php` once the domain is live.
+- Security: sessions (HttpOnly, SameSite=Strict), CSRF token header, lockout
+  after 5 failed logins (15 min), server-side content validation (strings
+  only, photos must exist in `assets/img/photos`).
+- Runtime data (`content.php`, `auth.php`, JSON behind an `exit` guard) is
+  stored in `storydiaries-data/` next to the web root, so Git deploys never
+  overwrite it; fallback `api/private/` (git-ignored, `.htaccess` deny).
+- Site loads `api/content.php` (saved content) and falls back to
+  `data/content.default.json`. New photos: upload to `assets/img/photos/`
+  (via Git or Hostinger file manager) and they appear in the admin pickers.
+- Editor: sections from `SCHEMA` in `admin/admin.js`; add fields there and in
+  the default content to make more text editable.
+- Tested locally with `php -S` + Playwright: login, forced change, edit,
+  add/remove/undo/reorder, save, reset link (one-time), lockout.
+
 ## Visual concept: darkroom
 Photos start under red "safelight" (red multiply over grayscale) and develop
 into full colour: CSS `.dev` + `--dev` (0 → 1, registered with `@property`).
@@ -93,8 +123,10 @@ viewfinder over stories, instant-print frames on promises.
 - Phone confirmed by owner: +971 52 162 8585.
 - 2026-12-11: v1 approved and merged to `main`. `main` is the live branch
   (GitHub Pages / Hostinger deploy from it).
-
 - 2026-12-12: v2 "darkroom" redesign with the owner's photos and video.
+- 2026-12-12: v3 Deco font, sub-categories, all text from content file,
+  PHP admin panel. Login email defaulted to storydiariesofalan@gmail.com
+  (owner to confirm).
 
 ## Progress / next steps
 - [x] Build first version and preview.
@@ -102,4 +134,4 @@ viewfinder over stories, instant-print frames on promises.
 - [ ] Hero portrait of Alan and final showreel video.
 - [ ] Transcribe the reference video's voice notes (not done: no speech tool).
 - [x] GitHub Pages enabled (main, root): https://storydiaries-alan.github.io/story-diaries-of-alan/
-- [ ] Connect to Hostinger and go live.
+- [ ] Connect to Hostinger and go live; then log in to /admin/ and set a password.

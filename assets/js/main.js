@@ -1,5 +1,4 @@
-const EMAIL = "storydiariesofalan@gmail.com";
-const WHATSAPP = "971521628585";
+import { loadContent, render } from "./render.js";
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -47,7 +46,8 @@ function initShowreel() {
   }).observe(video);
 }
 
-function initEnquiry() {
+function initEnquiry({ email, phone }) {
+  const whatsapp = phone.replace(/\D/g, "");
   const dialog = $(".enquiry");
   const form = $("form", dialog);
   const error = $(".enquiry__error", form);
@@ -77,9 +77,9 @@ function initEnquiry() {
     ].filter(Boolean).join("\n");
 
     if (e.submitter?.value === "email") {
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Enquiry: ${d.service}`)}&body=${encodeURIComponent(text)}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`Enquiry: ${d.service}`)}&body=${encodeURIComponent(text)}`;
     } else {
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
     form.reset();
     dialog.close();
@@ -125,9 +125,10 @@ function initMotion() {
   gsap.to(".hero__line, .hero__sign", { yPercent: -30, ease: "none", scrollTrigger: heroScroll });
 
   // Intro statement: words light up while scrolling
-  const intro = $("[data-split]");
-  intro.innerHTML = intro.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(" ");
-  gsap.from($$("span", intro), {
+  const intro = $(".intro__text");
+  const words = intro.textContent.trim().split(/\s+/).map((word) => Object.assign(document.createElement("span"), { textContent: `${word} ` }));
+  intro.replaceChildren(...words);
+  gsap.from(words, {
     opacity: 0.12, stagger: 0.1, ease: "none",
     scrollTrigger: { trigger: intro, start: "top 80%", end: "bottom 45%", scrub: true },
   });
@@ -166,11 +167,12 @@ function initMotion() {
   });
 }
 
-$("[data-year]").textContent = new Date().getFullYear();
+const content = await loadContent();
+render(content);
 initServices();
 initEditSteps();
 initShowreel();
-initEnquiry();
+initEnquiry(content.contact);
 
 if (document.documentElement.classList.contains("motion")) {
   if (window.gsap && window.ScrollTrigger && window.Lenis) initMotion();

@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@300..600&family=Mrs+Saint+Delafield&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Inter+Tight:wght@300..600&family=Mrs+Saint+Delafield&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 </head>
@@ -21,15 +21,16 @@
     <span class="loader__count">0</span>
   </div>
 
+  <!-- All text in elements with data-c comes from the content file (edited in /admin) -->
   <header class="nav">
     <a class="nav__logo" href="#top" aria-label="Story Diaries of Alan — home">SD<span class="sign">Alan</span></a>
     <nav class="nav__links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#stories">Stories</a>
-      <a href="#showreel">Showreel</a>
-      <a href="#contact">Contact</a>
+      <a href="#services" data-c="nav.services"></a>
+      <a href="#stories" data-c="nav.stories"></a>
+      <a href="#showreel" data-c="nav.showreel"></a>
+      <a href="#contact" data-c="nav.contact"></a>
     </nav>
-    <button class="btn btn--red" type="button" data-enquiry>Enquiry</button>
+    <button class="btn btn--red" type="button" data-enquiry data-c="nav.enquiry"></button>
   </header>
 
   <main id="main">
@@ -42,14 +43,14 @@
         <span class="hero__sign sign">of Alan</span>
       </h1>
       <img class="hero__portrait" src="assets/img/hero-portrait.svg" alt="Portrait of Alan Ramesh" width="800" height="1100">
-      <p class="hero__meta">Dubai, UAE<br>Photographer &amp; Digital Marketer</p>
-      <p class="hero__tag">Every frame is a page. Every client, a new chapter.</p>
+      <p class="hero__meta"><span data-c="hero.location"></span><br><span data-c="hero.role"></span></p>
+      <p class="hero__tag" data-c="hero.tagline"></p>
       <span class="hero__scroll" aria-hidden="true">Scroll</span>
     </section>
 
     <section class="intro" aria-label="About">
-      <p class="intro__text" data-split>Story Diaries of Alan is the photography and content creation brand of Alan Ramesh, a Dubai-based Malayali photographer and digital marketer turning real moments into stories people remember.</p>
-      <p class="intro__note">Photography · Videography · Reel Editing · Digital Marketing</p>
+      <p class="intro__text" data-c="intro.text"></p>
+      <p class="intro__note" data-c="intro.note"></p>
     </section>
 
     <!-- Film strip: frames sit under red safelight and develop on hover -->
@@ -71,91 +72,51 @@
 
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="services__media" aria-hidden="true">
-        <figure class="dev is-active"><img src="assets/img/photos/couple-laugh.webp" alt="" width="1334" height="2000"></figure>
-        <figure class="dev"><img src="assets/img/photos/couple-arches.webp" alt="" width="2000" height="1334" loading="lazy"></figure>
-        <figure class="dev"><img src="assets/img/photos/baby-smile.webp" alt="" width="1334" height="2000" loading="lazy"></figure>
-        <figure class="dev"><img src="assets/img/photos/baby-burj.webp" alt="" width="1334" height="2000" loading="lazy"></figure>
+        <template><figure class="dev"><img alt=""></figure></template>
       </div>
       <div class="services__list">
-        <p class="eyebrow" id="services-title">What we do</p>
-        <article class="service is-active">
-          <h2><span>01.</span> Photography</h2>
-          <p>Portraits, weddings, events, products and brand shoots across Dubai and the UAE.</p>
-          <p class="service__perk">Edited photos + original source files delivered</p>
-        </article>
-        <article class="service">
-          <h2><span>02.</span> Videography</h2>
-          <p>Cinematic films for weddings, events and brands, shot and graded with a storyteller's eye.</p>
-          <p class="service__perk">Final film + full source footage delivered</p>
-        </article>
-        <article class="service">
-          <h2><span>03.</span> Reel Editing</h2>
-          <p>Trend-ready reels cut to the beat, colour graded and captioned for Instagram, TikTok and Shorts.</p>
-          <p class="service__perk">Reels delivered within hours</p>
-        </article>
-        <article class="service">
-          <h2><span>04.</span> Digital Marketing</h2>
-          <p>Content strategy, Instagram growth and campaigns that turn views into real enquiries.</p>
-          <p class="service__perk">Planned content that works for your brand</p>
-        </article>
+        <p class="eyebrow" id="services-title" data-c="services.label"></p>
+        <template>
+          <article class="service">
+            <h2><span class="service__num"></span> <span class="service__title"></span></h2>
+            <p class="service__text"></p>
+            <ul class="subs"></ul>
+            <p class="service__perk"></p>
+          </article>
+        </template>
+        <template id="t-sub"><li class="sub"><h3></h3><p></p></li></template>
       </div>
     </section>
 
     <section class="promises" aria-label="Why Story Diaries">
-      <article class="promise">
-        <img class="promise__bg" src="assets/img/promise-hours.svg" alt="" width="1920" height="1080">
-        <figure class="promise__photo">
-          <span class="dev"><img src="assets/img/photos/baby-birthday.webp" alt="A first-birthday shoot under the Burj Khalifa" width="1334" height="2000" loading="lazy"></span>
-          <figcaption>Story Diaries — 01</figcaption>
-        </figure>
-        <h2>Reels in Hours</h2>
-        <p>Shot today, posted today. Edited reels delivered within hours, not weeks.</p>
-      </article>
-      <article class="promise">
-        <img class="promise__bg" src="assets/img/promise-source.svg" alt="" width="1920" height="1080">
-        <figure class="promise__photo">
-          <span class="dev"><img src="assets/img/photos/maternity-scan.webp" alt="A couple holding their baby's first scan" width="1334" height="2000" loading="lazy"></span>
-          <figcaption>Story Diaries — 02</figcaption>
-        </figure>
-        <h2>Source Files Included</h2>
-        <p>You own your story. Raw photos and video source files are handed over with every project.</p>
-      </article>
-      <article class="promise">
-        <img class="promise__bg" src="assets/img/promise-story.svg" alt="" width="1920" height="1080">
-        <figure class="promise__photo">
-          <span class="dev"><img src="assets/img/photos/couple-flowers.webp" alt="A couple laughing in front of a flower sculpture" width="1334" height="2000" loading="lazy"></span>
-          <figcaption>Story Diaries — 03</figcaption>
-        </figure>
-        <h2>Stories that Sell</h2>
-        <p>Content planned with digital marketing in mind, so every frame works for your brand.</p>
-      </article>
+      <template>
+        <article class="promise">
+          <img class="promise__bg" alt="" width="1920" height="1080">
+          <figure class="promise__photo">
+            <span class="dev"><img width="1334" height="2000" loading="lazy"></span>
+            <figcaption></figcaption>
+          </figure>
+          <h2></h2>
+          <p></p>
+        </article>
+      </template>
     </section>
 
     <section class="stories" id="stories" aria-labelledby="stories-title">
-      <figure class="story dev">
-        <img src="assets/img/photos/couple-canal.webp" alt="A couple by the water in Dubai" width="2000" height="1334" loading="lazy" style="object-position: center 35%">
-        <figcaption>Couples</figcaption>
-      </figure>
-      <figure class="story dev">
-        <img src="assets/img/photos/maternity-walk.webp" alt="Maternity shoot on the beach" width="1334" height="2000" loading="lazy" style="object-position: center 40%">
-        <figcaption>Maternity</figcaption>
-      </figure>
-      <figure class="story dev">
-        <img src="assets/img/photos/baby-bike.webp" alt="Toddler on a balance bike in front of the Burj Khalifa" width="1334" height="2000" loading="lazy" style="object-position: center 80%">
-        <figcaption>Little Ones</figcaption>
-      </figure>
-      <figure class="story dev">
-        <img src="assets/img/photos/maternity-portrait.webp" alt="Maternity portrait by the sea" width="1334" height="2000" loading="lazy" style="object-position: center 45%">
-        <figcaption>Portraits</figcaption>
-      </figure>
+      <template>
+        <figure class="story dev">
+          <img loading="lazy">
+          <figcaption></figcaption>
+        </figure>
+      </template>
       <div class="viewfinder" aria-hidden="true"><span>REC · ISO 400 · f/1.8 · 1/250</span></div>
-      <h2 class="stories__title" id="stories-title">Stories</h2>
+      <h2 class="stories__title" id="stories-title" data-c="stories.title"></h2>
     </section>
 
     <section class="showreel" id="showreel" aria-labelledby="showreel-title">
       <div class="showreel__head">
-        <h2 id="showreel-title">Showreel</h2>
-        <p>Cinematic motion for brands, events and people. A glimpse of our commercial work.</p>
+        <h2 id="showreel-title" data-c="showreel.title"></h2>
+        <p data-c="showreel.text"></p>
       </div>
       <div class="showreel__frame">
         <!-- Replace assets/video/showreel.mp4 with the final showreel -->
@@ -171,7 +132,7 @@
           <div class="phone__bar"><span>9:41</span><span>Reel Studio</span></div>
           <div class="phone__preview">
             <img src="assets/img/photos/baby-smile.webp" alt="" width="1334" height="2000" loading="lazy">
-            <span class="phone__caption">Little Moments ✦</span>
+            <span class="phone__caption" data-c="editing.caption"></span>
             <span class="phone__badge">Delivered · 2h 40m</span>
           </div>
           <div class="phone__panel phone__panel--cut">
@@ -191,57 +152,42 @@
         </div>
       </div>
       <div class="edit__steps">
-        <article class="step">
-          <h3>Cut to the Beat</h3>
-          <p>Every clip trimmed to the music, every transition timed for the scroll.</p>
-        </article>
-        <article class="step">
-          <h3>Colour that Feels</h3>
-          <p>Cinematic grading that keeps skin true and gives your story a signature mood.</p>
-        </article>
-        <article class="step">
-          <h3>Delivered within Hours</h3>
-          <p>Captioned, exported in 9:16 and in your inbox the same day, with source files on request.</p>
-        </article>
+        <template><article class="step"><h3></h3><p></p></article></template>
       </div>
     </section>
   </main>
 
   <footer class="footer" id="contact">
     <div class="footer__bg dev" aria-hidden="true"><img src="assets/img/photos/couple-flowers.webp" alt="" width="1334" height="2000" loading="lazy"></div>
-    <h2 class="footer__title">Let's write<br>your <em>story</em></h2>
-    <button class="btn btn--red btn--lg" type="button" data-enquiry>Make an enquiry</button>
+    <h2 class="footer__title"><span data-c="contact.title"></span> <em data-c="contact.highlight"></em></h2>
+    <button class="btn btn--red btn--lg" type="button" data-enquiry data-c="contact.button"></button>
     <div class="footer__grid">
       <address>
-        <a href="tel:+971521628585">+971 52 162 8585</a>
-        <a href="mailto:storydiariesofalan@gmail.com">storydiariesofalan@gmail.com</a>
-        <a href="https://www.instagram.com/story_diaries_of_alan/" target="_blank" rel="noopener">Instagram @story_diaries_of_alan</a>
+        <a data-link="phone"></a>
+        <a data-link="email"></a>
+        <a data-link="instagram" target="_blank" rel="noopener"></a>
       </address>
       <nav aria-label="Footer">
-        <a href="#services">Services</a>
-        <a href="#stories">Stories</a>
-        <a href="#showreel">Showreel</a>
+        <a href="#services" data-c="nav.services"></a>
+        <a href="#stories" data-c="nav.stories"></a>
+        <a href="#showreel" data-c="nav.showreel"></a>
         <a href="#top">Back to top</a>
       </nav>
     </div>
     <p class="footer__brand">Story Diaries <span class="sign">of Alan</span></p>
-    <p class="footer__copy">© <span data-year>2026</span> Story Diaries of Alan · Dubai, UAE</p>
+    <p class="footer__copy">© <span data-year>2026</span> Story Diaries of Alan · <span data-c="contact.location"></span></p>
   </footer>
 
-  <dialog class="enquiry" data-lenis-prevent aria-labelledby="enquiry-title">
+  <dialog class="enquiry" aria-labelledby="enquiry-title" data-lenis-prevent>
     <form class="enquiry__form" novalidate>
       <button class="enquiry__close" type="button" aria-label="Close" data-close>×</button>
-      <h2 id="enquiry-title">Tell us your <em>story</em></h2>
+      <h2 id="enquiry-title"><span data-c="enquiry.title"></span> <em data-c="enquiry.highlight"></em></h2>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
       <label>Email<input name="email" type="email" autocomplete="email"></label>
       <label>Service
         <select name="service" required>
           <option value="">Choose a service</option>
-          <option>Photography</option>
-          <option>Videography</option>
-          <option>Reel Editing</option>
-          <option>Digital Marketing</option>
         </select>
       </label>
       <label>Event date<input name="date" type="date"></label>
@@ -257,6 +203,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
