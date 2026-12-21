@@ -52,21 +52,23 @@ work without it.
 
 ## Structure
 No build step. Needs a web server (fetch + ES modules), not file://.
-- `index.html`: layout only, in order: loader, nav, hero, intro, film strip,
-  services, promises, stories, showreel, edit (phone), footer, enquiry dialog.
+- `index.html`: layout only, in order: loader, nav, hero, quick booking bar,
+  intro, film strip, services, promises, stories, showreel, Instagram reels,
+  edit (phone), booking section, footer, booking dialog, form templates.
   Text comes from the content file: `data-c="path"` elements and `<template>`
   lists, filled by `assets/js/render.js` (always via textContent).
 - `data/content.default.json`: all site text, categories, sub-categories and
   photo choices. Default/fallback content; the admin saves edits elsewhere.
 - `assets/css/style.css`: all styles. Breakpoints 900px and 560px.
-- `assets/js/main.js` (module): loads + renders content, then enquiry popup
-  (WhatsApp/email from content), active states, GSAP + Lenis motion.
+- `assets/js/main.js` (module): loads + renders content, active states,
+  showreel, GSAP + Lenis motion. `assets/js/booking.js`: booking form (see
+  Booking below). `render.js` also builds the reels (Instagram embeds).
 - `admin/`, `api/`: admin panel (see below).
 - `index.php` + `.htaccess` (Hostinger only): serves `index.html` with the
   `<!--SEO-->…<!--/SEO-->` head block replaced by tags from Admin → SEO, and
   answers `robots.txt` / `sitemap.xml`. Static hosts use the block as-is.
 - `assets/vendor/`: GSAP 3.15.1, ScrollTrigger, Lenis 1.3.30 (vendored).
-- `assets/img/`: placeholder SVGs; `assets/video/`: showreel goes here.
+- `assets/img/`: hero cut-out, promise SVGs, favicon; `assets/video/`: showreel.
 - `.nojekyll`: tells GitHub Pages to serve files as-is (no Jekyll build).
 
 Design reference: Snapa template (snapa.sites.uprock.pro), decoded from the
@@ -81,7 +83,7 @@ Real photos live in `assets/img/photos/*.webp` (full size, q78) and
 file with the same name or change the path in `index.html`.
 | Where | File(s) |
 |---|---|
-| Hero portrait (still placeholder, male B&W side-lit, transparent PNG/WebP best, ~1600×2200) | `assets/img/hero-portrait.svg` |
+| Hero portrait: Alan, background removed (rembg `u2net_human_seg`, table edge erased, 1px edge erode), transparent WebP 859×1034. Red safelight overlay masked to the person, develops to colour on hover | `assets/img/hero-portrait.webp` |
 | Film strip after intro | `thumbs/*` (all 11) |
 | Services: Photography / Videography / Reels / Marketing | `couple-laugh`, `couple-arches`, `baby-smile`, `baby-burj` |
 | Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers` + `promise-*.svg` |
@@ -133,6 +135,31 @@ Output built in `api/seo.php`, served by `index.php` (Hostinger only):
   (paste the code), submit `sitemap.xml`, create a Google Business Profile
   and add its link under Other profiles.
 
+## Booking (`api/booking.php`, `assets/js/booking.js`)
+- One form (template `#t-booking`) is built into the popup and the section
+  above the footer. A request has 1–10 events (what for: pick from the
+  services list via `<datalist>` or type; date; time) + name, phone, email,
+  message. "+ Add another event" covers eve / wedding / reception.
+- Quick bar after the hero (what for + date) opens the popup pre-filled.
+  Popup also opens 6 s after load (Admin → Booking form: on/off); once a
+  visitor closes it, it rests for a day (localStorage).
+- Hostinger: request is saved (store `bookings`), admin gets an email, the
+  customer gets "received". Admin → Bookings: Confirm / Decline (customer
+  is emailed) / Delete, WhatsApp link, pending count on the tab. Confirmed
+  date+time slots show as "already booked" in the form and are refused.
+- Safety: server validation, hidden honeypot field, 5 requests/hour per IP
+  (hashed), personal data only via the logged-in admin API.
+- Static hosts (GitHub Pages, preview): no API, so the button becomes
+  "Send on WhatsApp" with the request text.
+- Mail uses PHP `mail()` (`send_mail()` in `api/lib.php`); set `site_url`
+  in `api/config.php` so links in emails use the real domain.
+
+## Instagram reels
+Admin → Showreel & reels: paste reel links (newest first). The site shows
+them with Instagram's official embed (`embed.js`, loaded only when the
+section is near). Links are validated (site and server). Automatic "latest
+reels" needs a Meta app + Instagram API token: not built (owner to decide).
+
 ## Visual concept: darkroom
 Photos start under red "safelight" (red multiply over grayscale) and develop
 into full colour: CSS `.dev` + `--dev` (0 → 1, registered with `@property`).
@@ -159,11 +186,16 @@ viewfinder over stories, instant-print frames on promises.
   resets at the end. Re-encoded at 50fps (was 25) and half the file size.
   For new videos: `ffmpeg -i in.mp4 -vf scale=-2:720 -r 50 -c:v libx264
   -preset veryslow -crf 28 -movflags +faststart -c:a aac -b:a 96k out.mp4`.
+- 2026-12-21: Owner's portrait in the hero (cut-out, red overlay). Booking
+  system with admin confirmation replaces the WhatsApp-only enquiry form.
+  Instagram reels section (manual links).
 
 ## Progress / next steps
 - [x] Build first version and preview.
 - [x] Real photos added (v2).
-- [ ] Hero portrait of Alan and final showreel video.
+- [x] Hero portrait of Alan.
+- [ ] Final showreel video.
+- [ ] Owner to add Instagram reel links in Admin; decide on automatic feed.
 - [ ] Transcribe the reference video's voice notes (not done: no speech tool).
 - [x] GitHub Pages enabled (main, root): https://storydiaries-alan.github.io/story-diaries-of-alan/
 - [ ] Connect to Hostinger and go live; then log in to /admin/ and set a password.

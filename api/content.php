@@ -3,6 +3,7 @@ require __DIR__ . '/lib.php';
 
 const PHOTO_DIR = 'assets/img/photos';
 const PHOTO_PATTERN = '#^assets/img/photos/[\w-]+\.(webp|jpe?g|png)$#';
+const REEL_PATTERN = '#^https://(www\.)?instagram\.com/([\w.]+/)?(reels?|p|tv)/[\w-]+#';
 const PROFILE_PATTERN = '#^https://[^\s"\'<>]{4,300}$#';
 
 // Allows only nested arrays and short strings; photos must be files in assets/img/photos.
@@ -75,5 +76,10 @@ if (!is_array($content) || array_diff_key(default_content(), $content)) {
 }
 validate($content);
 validate_seo($content['seo']);
+foreach ((array) ($content['reels']['items'] ?? []) as $reel) {
+    if (!is_array($reel) || !preg_match(REEL_PATTERN, (string) ($reel['url'] ?? ''))) {
+        fail(400, 'Reels: paste the full Instagram reel link, e.g. https://www.instagram.com/reel/ABC123/');
+    }
+}
 write_store('content', $content);
 respond(['ok' => true]);

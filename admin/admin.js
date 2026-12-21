@@ -11,6 +11,7 @@ const FOCUS = [["20", "Top"], ["35", "Upper"], ["50", "Middle"], ["65", "Lower"]
 const DAYS = [["", "Not shown"], ["Mo-Su", "Every day"], ["Mo-Sa", "Monday to Saturday"], ["Mo-Fr", "Monday to Friday"], ["Su-Th", "Sunday to Thursday"]];
 const SUB = { item: "sub-category", titleKey: "title", fields: [{ key: "title", label: "Name" }, { key: "text", label: "Sub text", type: "textarea" }] };
 const SCHEMA = [
+  { id: "bookings", label: "Bookings", render: () => renderBookings() },
   { id: "general", label: "Hero & intro", fields: [
     { key: "hero.location", label: "Location (hero, bottom left)" },
     { key: "hero.role", label: "Role (hero, bottom left)" },
@@ -48,6 +49,11 @@ const SCHEMA = [
   { id: "reels", label: "Showreel & reels", fields: [
     { key: "showreel.title", label: "Showreel title" },
     { key: "showreel.text", label: "Showreel text", type: "textarea" },
+    { key: "reels.title", label: "Reels section title" },
+    { key: "reels.text", label: "Reels section text", type: "textarea" },
+    { key: "reels.items", label: "Instagram reels (newest first)", type: "list", item: "reel", titleKey: "url", fields: [
+      { key: "url", label: "Reel link", input: "url", placeholder: "https://www.instagram.com/reel/…", hint: "On Instagram: open the reel, tap ⋯ → Copy link, paste it here." },
+    ] },
     { key: "editing.caption", label: "Caption on the phone screen" },
     { key: "editing.steps", label: "Editing steps", type: "list", item: "step", titleKey: "title", fields: [
       { key: "title", label: "Title" },
@@ -62,13 +68,20 @@ const SCHEMA = [
     { key: "contact.email", label: "Email", input: "email" },
     { key: "contact.instagram", label: "Instagram username (without @)" },
     { key: "contact.location", label: "Location (footer)" },
-    { key: "enquiry.title", label: "Enquiry form title" },
-    { key: "enquiry.highlight", label: "Enquiry form title: last word (white)" },
     { key: "nav.services", label: "Menu: Services" },
     { key: "nav.stories", label: "Menu: Stories" },
     { key: "nav.showreel", label: "Menu: Showreel" },
     { key: "nav.contact", label: "Menu: Contact" },
-    { key: "nav.enquiry", label: "Menu: Enquiry button" },
+    { key: "nav.enquiry", label: "Menu: Book button" },
+  ] },
+  { id: "booking", label: "Booking form", fields: [
+    { key: "enquiry.popup", label: "Open the booking popup when the site loads", type: "select", options: [["yes", "Yes (rests for a day after a visitor closes it)"], ["no", "No"]] },
+    { key: "enquiry.title", label: "Title" },
+    { key: "enquiry.highlight", label: "Title: last word (white)" },
+    { key: "enquiry.text", label: "Text under the title", type: "textarea" },
+    { key: "enquiry.bar", label: "Quick booking bar (after the hero)" },
+    { key: "enquiry.button", label: "Send button" },
+    { key: "enquiry.success", label: "Thank-you message after sending", type: "textarea" },
   ] },
   { id: "seo", label: "SEO", fields: [
     { type: "preview" },
@@ -109,7 +122,7 @@ const SCHEMA = [
   ] },
 ];
 
-const state = { csrf: "", content: null, saved: "", photos: [], tab: SCHEMA[0].id, open: new WeakSet(), forced: false };
+const state = { csrf: "", content: null, bookings: [], filter: "pending", saved: "", photos: [], tab: SCHEMA[0].id, open: new WeakSet(), forced: false };
 const getPath = (obj, path) => path.split(".").reduce((o, k) => o[k], obj);
 const setPath = (obj, path, value) => {
   const keys = path.split(".");
@@ -235,8 +248,8 @@ $$(".pw__toggle").forEach((btn) =>
 /* ---------- Editor ---------- */
 async function openApp() {
   if (!state.content) {
-    const [content, photos] = await Promise.all([api("content.php"), api("content.php?photos")]);
-    Object.assign(state, { content, photos, saved: JSON.stringify(content) });
+    const [content, photos, { bookings }] = await Promise.all([api("content.php"), api("content.php?photos"), api("booking.php?all")]);
+    Object.assign(state, { content, photos, bookings, saved: JSON.stringify(content) });
   }
   $(".auth").hidden = true;
   $(".app").hidden = false;
@@ -248,7 +261,8 @@ async function openApp() {
 function renderTabs() {
   $(".tabs").replaceChildren(
     ...SCHEMA.map((section) => {
-      const tab = el("button", { type: "button", textContent: section.label, className: "tab" });
+      const pending = section.id === "bookings" && state.bookings.filter((b) => b.status === "pending").length;
+      const tab = el("button", { type: "button", textContent: section.label, className: "tab" }, pending ? el("span", { className: "tab__count", textContent: pending }) : "");
       tab.setAttribute("aria-current", section.id === state.tab);
       tab.addEventListener("click", () => {
         state.tab = section.id;
@@ -262,7 +276,7 @@ function renderTabs() {
 
 function renderEditor() {
   const section = SCHEMA.find((s) => s.id === state.tab);
-  $(".editor").replaceChildren(el("h1", { textContent: section.label }), renderFields(section.fields, state.content));
+  $(".editor").replaceChildren(el("h1", { textContent: section.label }), section.render ? section.render() : renderFields(section.fields, state.content));
   scrollTo(0, 0);
 }
 
@@ -408,6 +422,75 @@ function renderCard(field, items, item, i, redraw) {
       action("Move down", "↓", () => move(i + 1), i === items.length - 1),
       action("Remove", "✕", remove)),
     cardBody);
+}
+
+/* ---------- Bookings ---------- */
+const STATUS = { pending: "Waiting", confirmed: "Confirmed", declined: "Declined" };
+const longDate = (date) => new Date(`${date}T00:00`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+
+async function bookingAction(action, booking, question) {
+  if (question && !confirm(question)) return;
+  try {
+    state.bookings = (await api("booking.php", { action, id: booking.id })).bookings;
+    toast({ confirm: "Confirmed. The customer has been emailed.", decline: "Declined. The customer has been emailed.", delete: "Booking deleted." }[action]);
+  } catch (err) {
+    toast(err.message);
+  }
+  renderTabs();
+  renderEditor();
+}
+
+function renderBookings() {
+  const counts = Object.fromEntries(Object.keys(STATUS).map((s) => [s, state.bookings.filter((b) => b.status === s).length]));
+  const filters = el("div", { className: "filters" },
+    ...[...Object.entries(STATUS), ["all", "All"]].map(([key, label]) => {
+      const btn = el("button", { type: "button", className: "chip", textContent: `${label} ${key === "all" ? state.bookings.length : counts[key]}` });
+      btn.setAttribute("aria-pressed", key === state.filter);
+      btn.addEventListener("click", () => {
+        state.filter = key;
+        renderEditor();
+      });
+      return btn;
+    }));
+  const refresh = el("button", { type: "button", className: "btn", textContent: "Refresh" });
+  refresh.addEventListener("click", async () => {
+    state.bookings = (await api("booking.php?all")).bookings;
+    renderTabs();
+    renderEditor();
+  });
+
+  const shown = state.bookings
+    .filter((b) => state.filter === "all" || b.status === state.filter)
+    .sort((a, b) => a.sessions[0].date.localeCompare(b.sessions[0].date));
+  const cards = shown.map((b) => {
+    const whatsapp = `https://wa.me/${b.phone.replace(/\D/g, "")}`;
+    const actions = el("div", { className: "booking__actions" });
+    const action = (label, name, question, primary) => {
+      const btn = el("button", { type: "button", className: primary ? "btn btn--primary" : "btn", textContent: label });
+      btn.addEventListener("click", () => bookingAction(name, b, question));
+      actions.append(btn);
+    };
+    if (b.status !== "confirmed") action("Confirm", "confirm", `Confirm ${b.name}'s booking and email them?`, true);
+    if (b.status === "pending") action("Decline", "decline", `Decline ${b.name}'s request and email them?`);
+    action("Delete", "delete", `Delete ${b.name}'s booking for good?`);
+    return el("article", { className: `booking booking--${b.status}` },
+      el("header", { className: "booking__head" },
+        el("h2", { textContent: b.name }),
+        el("span", { className: "badge", textContent: STATUS[b.status] })),
+      el("ul", { className: "booking__sessions" },
+        ...b.sessions.map((s) => el("li", {}, el("strong", { textContent: `${longDate(s.date)} · ${s.time}` }), ` ${s.service}`))),
+      el("p", { className: "booking__contact" },
+        el("a", { href: `tel:${b.phone.replace(/[^\d+]/g, "")}`, textContent: b.phone }), " · ",
+        el("a", { href: whatsapp, target: "_blank", rel: "noopener", textContent: "WhatsApp" }), " · ",
+        el("a", { href: `mailto:${b.email}`, textContent: b.email })),
+      b.message ? el("p", { className: "booking__message", textContent: b.message }) : "",
+      el("p", { className: "hint", textContent: `Requested ${new Date(b.created).toLocaleString("en-GB")}` }),
+      actions);
+  });
+  return el("div", { className: "bookings" },
+    el("p", { className: "hint", textContent: "Requests from the booking form. Confirm or decline: the customer gets an email either way, and confirmed times show as booked on the site." }),
+    el("div", { className: "bookings__bar" }, filters, refresh),
+    ...(cards.length ? cards : [el("p", { className: "hint", textContent: "Nothing here yet." })]));
 }
 
 async function save() {

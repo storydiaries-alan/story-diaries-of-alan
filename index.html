@@ -49,11 +49,20 @@
         <span class="hero__line">Diaries</span>
         <span class="hero__sign sign">of Alan</span>
       </h1>
-      <img class="hero__portrait" src="assets/img/hero-portrait.svg" alt="Portrait of Alan Ramesh" width="800" height="1100">
+      <!-- Portrait: cut-out photo (transparent WebP). Red safelight overlay, develops to colour on hover. -->
+      <div class="hero__portrait dev"><img src="assets/img/hero-portrait.webp" alt="Portrait of Alan Ramesh" width="859" height="1034" fetchpriority="high"></div>
       <p class="hero__meta"><span data-c="hero.location"></span><br><span data-c="hero.role"></span></p>
       <p class="hero__tag" data-c="hero.tagline"></p>
       <span class="hero__scroll" aria-hidden="true">Scroll</span>
     </section>
+
+    <!-- Quick booking bar: opens the booking popup with these filled in -->
+    <form class="quickbook" aria-label="Quick booking">
+      <p class="quickbook__label" data-c="enquiry.bar"></p>
+      <label>What for<input name="service" list="service-list" placeholder="Wedding, birthday…" autocomplete="off"></label>
+      <label>Date<input name="date" type="date"></label>
+      <button class="btn btn--red" type="submit" data-c="enquiry.button"></button>
+    </form>
 
     <section class="intro" aria-label="About">
       <p class="intro__text" data-c="intro.text"></p>
@@ -132,6 +141,18 @@
       </div>
     </section>
 
+    <!-- Instagram reels: links are added in Admin → Showreel & reels -->
+    <section class="reels" id="reels" aria-labelledby="reels-title">
+      <div class="reels__head">
+        <h2 id="reels-title" data-c="reels.title"></h2>
+        <p data-c="reels.text"></p>
+        <a class="btn btn--ghost" data-link="instagram" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="reels__track" data-lenis-prevent>
+        <template><div class="reel"><blockquote class="instagram-media" data-instgrm-version="14"><a target="_blank" rel="noopener">View this reel on Instagram</a></blockquote></div></template>
+      </div>
+    </section>
+
     <section class="edit" aria-labelledby="edit-title">
       <h2 class="visually-hidden" id="edit-title">Reel editing process</h2>
       <div class="edit__phone" aria-hidden="true">
@@ -162,6 +183,14 @@
         <template><article class="step"><h3></h3><p></p></article></template>
       </div>
     </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book__head">
+        <h2 id="book-title"><span data-c="enquiry.title"></span> <em data-c="enquiry.highlight"></em></h2>
+        <p data-c="enquiry.text"></p>
+      </div>
+      <div data-booking></div>
+    </section>
   </main>
 
   <footer class="footer" id="contact">
@@ -186,26 +215,43 @@
   </footer>
 
   <dialog class="enquiry" aria-labelledby="enquiry-title" data-lenis-prevent>
-    <form class="enquiry__form" novalidate>
-      <button class="enquiry__close" type="button" aria-label="Close" data-close>×</button>
-      <h2 id="enquiry-title"><span data-c="enquiry.title"></span> <em data-c="enquiry.highlight"></em></h2>
-      <label>Name<input name="name" autocomplete="name" required></label>
-      <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email"></label>
-      <label>Service
-        <select name="service" required>
-          <option value="">Choose a service</option>
-        </select>
-      </label>
-      <label>Event date<input name="date" type="date"></label>
-      <label class="full">Message<textarea name="message" rows="3"></textarea></label>
-      <p class="enquiry__error" role="alert"></p>
-      <div class="enquiry__actions">
-        <button class="btn btn--red" type="submit" value="whatsapp">Send on WhatsApp</button>
-        <button class="btn btn--ghost" type="submit" value="email">Send by Email</button>
-      </div>
-    </form>
+    <button class="enquiry__close" type="button" aria-label="Close" data-close>×</button>
+    <h2 id="enquiry-title"><span data-c="enquiry.title"></span> <em data-c="enquiry.highlight"></em></h2>
+    <p class="enquiry__text" data-c="enquiry.text"></p>
+    <div data-booking></div>
   </dialog>
+
+  <!-- Booking form, built by assets/js/booking.js into every [data-booking] -->
+  <datalist id="service-list"></datalist>
+  <template id="t-booking">
+    <div class="booking">
+      <form class="booking__form" novalidate>
+        <div class="booking__sessions"></div>
+        <button class="booking__add" type="button">+ Add another event <span>(eve, reception…)</span></button>
+        <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+        <label class="full">Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label class="full">Message (optional)<textarea name="message" rows="2" maxlength="2000"></textarea></label>
+        <label class="booking__trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="booking__error" role="alert"></p>
+        <button class="btn btn--red booking__submit" type="submit"></button>
+      </form>
+      <div class="booking__done" hidden>
+        <p role="status"></p>
+        <button class="btn btn--ghost" type="button">Send another request</button>
+      </div>
+    </div>
+  </template>
+  <template id="t-session">
+    <fieldset class="session">
+      <legend></legend>
+      <label class="session__what">What for<input name="service" list="service-list" placeholder="Choose or type" autocomplete="off" maxlength="120" required></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Time<input name="time" type="time" required></label>
+      <button class="session__remove" type="button" aria-label="Remove this event">×</button>
+      <p class="session__busy"></p>
+    </fieldset>
+  </template>
 
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>

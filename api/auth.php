@@ -45,15 +45,10 @@ function set_password(array $auth, string $password): array
 
 function send_reset_mail(string $to, string $token): void
 {
-    $base = rtrim(config('site_url') ?: (($_SERVER['HTTPS'] ?? 'off') !== 'off' ? 'https' : 'http') . '://' . $_SERVER['SERVER_NAME'], '/');
-    $link = $base . rtrim(dirname($_SERVER['SCRIPT_NAME'], 2), '/') . '/admin/?reset=' . $token;
+    $link = site_root_url() . 'admin/?reset=' . $token;
     $body = "Hello,\n\nUse this link to choose a new password for the Story Diaries of Alan admin panel:\n\n$link\n\n"
         . 'The link works once and expires in ' . (RESET_TTL / 60) . " minutes. If you did not ask for this, ignore this email.\n";
-    $headers = 'From: Story Diaries of Alan <no-reply@' . preg_replace('/^www\./', '', $_SERVER['SERVER_NAME']) . ">\r\n"
-        . "Content-Type: text/plain; charset=UTF-8";
-    if (!mail($to, 'Reset your admin password', $body, $headers)) {
-        error_log('Story Diaries admin: password reset email could not be sent.');
-    }
+    send_mail($to, 'Reset your admin password', $body);
 }
 
 switch ($in['action'] ?? '') {

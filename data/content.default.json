@@ -4,7 +4,7 @@
     "stories": "Stories",
     "showreel": "Showreel",
     "contact": "Contact",
-    "enquiry": "Enquiry"
+    "enquiry": "Book now"
   },
   "hero": {
     "location": "Dubai, UAE",
@@ -139,6 +139,11 @@
     "title": "Showreel",
     "text": "Cinematic motion for brands, events and people. A glimpse of our commercial work."
   },
+  "reels": {
+    "title": "Latest reels",
+    "text": "Fresh from our Instagram: real clients, real moments, edited within hours.",
+    "items": []
+  },
   "editing": {
     "caption": "Little Moments ✦",
     "steps": [
@@ -159,15 +164,20 @@
   "contact": {
     "title": "Let's write your",
     "highlight": "story",
-    "button": "Make an enquiry",
+    "button": "Book your date",
     "phone": "+971 52 162 8585",
     "email": "storydiariesofalan@gmail.com",
     "instagram": "story_diaries_of_alan",
     "location": "Dubai, UAE"
   },
   "enquiry": {
-    "title": "Tell us your",
-    "highlight": "story"
+    "title": "Book your",
+    "highlight": "date",
+    "text": "Pick a date and time for each event (eve, wedding, reception…). Alan checks availability and confirms by email.",
+    "bar": "Plan your shoot",
+    "button": "Request booking",
+    "success": "Thank you! Your request is in. You will get an email as soon as Alan confirms your slot.",
+    "popup": "yes"
   },
   "seo": {
     "siteUrl": "",

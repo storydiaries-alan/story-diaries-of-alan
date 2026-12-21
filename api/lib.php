@@ -45,6 +45,25 @@ function site_content(): array
     return array_replace(default_content(), read_store('content') ?? []);
 }
 
+// Public address of the site root, ending in "/", for links in emails.
+function site_root_url(): string
+{
+    $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off';
+    $base = rtrim(config('site_url') ?: ($https ? 'https' : 'http') . '://' . $_SERVER['SERVER_NAME'], '/');
+    return $base . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'], 2)), '/') . '/';
+}
+
+// Plain-text email via PHP mail(). Callers pass only validated addresses.
+function send_mail(string $to, string $subject, string $body, string $replyTo = ''): void
+{
+    $headers = 'From: Story Diaries of Alan <no-reply@' . preg_replace('/^www\./', '', $_SERVER['SERVER_NAME']) . ">\r\n"
+        . ($replyTo !== '' ? "Reply-To: $replyTo\r\n" : '')
+        . "Content-Type: text/plain; charset=UTF-8";
+    if (!mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers)) {
+        error_log("Story Diaries: email \"$subject\" could not be sent.");
+    }
+}
+
 function respond(mixed $data, int $status = 200): never
 {
     http_response_code($status);

@@ -1,4 +1,5 @@
 import { loadContent, render } from "./render.js";
+import { initBooking } from "./booking.js";
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -47,46 +48,6 @@ function initShowreel() {
   new IntersectionObserver(([entry]) => entry.isIntersecting || video.pause()).observe(video);
 }
 
-function initEnquiry({ email, phone }) {
-  const whatsapp = phone.replace(/\D/g, "");
-  const dialog = $(".enquiry");
-  const form = $("form", dialog);
-  const error = $(".enquiry__error", form);
-
-  $$("[data-enquiry]").forEach((btn) => btn.addEventListener("click", () => dialog.showModal()));
-  $("[data-close]", dialog).addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      error.textContent = "Please add your name, a valid phone number and the service you need.";
-      $(":invalid", form).focus();
-      return;
-    }
-    error.textContent = "";
-
-    const d = Object.fromEntries(new FormData(form));
-    const text = [
-      "New enquiry — Story Diaries of Alan",
-      `Name: ${d.name}`,
-      `Phone: ${d.phone}`,
-      d.email && `Email: ${d.email}`,
-      `Service: ${d.service}`,
-      d.date && `Date: ${d.date}`,
-      d.message && `Message: ${d.message}`,
-    ].filter(Boolean).join("\n");
-
-    if (e.submitter?.value === "email") {
-      location.href = `mailto:${email}?subject=${encodeURIComponent(`Enquiry: ${d.service}`)}&body=${encodeURIComponent(text)}`;
-    } else {
-      window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    }
-    form.reset();
-    dialog.close();
-  });
-}
-
 function initMotion() {
   const { gsap, ScrollTrigger, Lenis } = window;
   gsap.registerPlugin(ScrollTrigger);
@@ -103,8 +64,9 @@ function initMotion() {
       lenis.scrollTo(target === "#top" ? 0 : target);
     })
   );
-  $$("[data-enquiry]").forEach((btn) => btn.addEventListener("click", () => lenis.stop()));
-  $(".enquiry").addEventListener("close", () => lenis.start());
+  // Page scroll stops while the booking popup is open (from buttons, the quick bar or on load)
+  const dialog = $(".enquiry");
+  new MutationObserver(() => (dialog.open ? lenis.stop() : lenis.start())).observe(dialog, { attributeFilter: ["open"] });
 
   // Preloader → hero reveal
   lenis.stop();
@@ -173,7 +135,7 @@ render(content);
 initServices();
 initEditSteps();
 initShowreel();
-initEnquiry(content.contact);
+initBooking(content);
 
 if (document.documentElement.classList.contains("motion")) {
   if (window.gsap && window.ScrollTrigger && window.Lenis) initMotion();

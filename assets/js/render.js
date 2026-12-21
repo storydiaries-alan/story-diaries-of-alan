@@ -27,6 +27,29 @@ function fill(container, items, setup) {
   });
 }
 
+// Accepts Instagram reel/post links; returns the clean permalink or null.
+const REEL_LINK = /^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/;
+function reelPermalink(url) {
+  const match = REEL_LINK.exec(url);
+  return match && `https://www.instagram.com/${match[1] === "reels" ? "reel" : match[1]}/${match[2]}/`;
+}
+
+// Instagram's embed script loads only when the reels come near the screen.
+function renderReels(items) {
+  const track = document.querySelector(".reels__track");
+  const links = items.map((item) => reelPermalink(item.url)).filter(Boolean);
+  if (!links.length) return track.remove();
+  fill(track, links, (reel, link) => {
+    reel.querySelector("blockquote").dataset.instgrmPermalink = link;
+    reel.querySelector("a").href = link;
+  });
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    document.body.append(Object.assign(document.createElement("script"), { src: "https://www.instagram.com/embed.js", async: true }));
+  }, { rootMargin: "600px" }).observe(track);
+}
+
 const setImage = (img, src, alt = "") => Object.assign(img, { src, alt });
 
 export function render(c) {
@@ -91,17 +114,11 @@ export function render(c) {
     [a.href, a.textContent] = links[a.dataset.link];
   });
 
-  // Enquiry options: one group per category, sub-categories as choices
-  const select = document.querySelector(".enquiry select");
-  services.forEach((s) => {
-    const options = (s.subs.length ? s.subs.map((sub) => `${s.title} — ${sub.title}`) : [s.title]).map((label) => new Option(label));
-    if (s.subs.length) {
-      const group = document.createElement("optgroup");
-      group.label = s.title;
-      group.append(...options);
-      select.append(group);
-    } else select.append(...options);
-  });
+  // Booking "What for" suggestions: every sub-category (or the category itself)
+  document.querySelector("#service-list").append(
+    ...services.flatMap((s) => (s.subs.length ? s.subs.map((sub) => `${s.title} — ${sub.title}`) : [s.title])).map((label) => new Option(label))
+  );
 
+  renderReels(c.reels.items);
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
 }
