@@ -158,7 +158,7 @@ Output built in `api/seo.php`, served by `index.php` (Hostinger only):
 Admin → Showreel & reels: paste reel links (newest first). The site shows
 them with Instagram's official embed (`embed.js`, loaded only when the
 section is near). Links are validated (site and server). Automatic "latest
-reels" needs a Meta app + Instagram API token: not built (owner to decide).
+reels" would need a Meta app + Instagram API token: owner chose manual links.
 
 ## Visual concept: darkroom
 Photos start under red "safelight" (red multiply over grayscale) and develop
@@ -195,7 +195,7 @@ viewfinder over stories, instant-print frames on promises.
 - [x] Real photos added (v2).
 - [x] Hero portrait of Alan.
 - [ ] Final showreel video.
-- [ ] Owner to add Instagram reel links in Admin; decide on automatic feed.
+- [ ] Owner to add Instagram reel links in Admin (manual links chosen, no automatic feed).
 - [ ] Transcribe the reference video's voice notes (not done: no speech tool).
 - [x] GitHub Pages enabled (main, root): https://storydiaries-alan.github.io/story-diaries-of-alan/
 - [ ] Connect to Hostinger and go live; then log in to /admin/ and set a password.
