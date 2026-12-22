@@ -25,24 +25,24 @@
         "image": "assets/img/photos/couple-laugh.webp",
         "subs": [
           {
-            "title": "Pre & Post Wedding",
+            "title": "Prewedding or Postwedding shoot",
             "text": "Save-the-dates and after-wedding stories at Dubai's most cinematic locations."
           },
           {
-            "title": "Wedding",
-            "text": "Every ritual, emotion and candid moment of your big day, documented in full."
-          },
-          {
-            "title": "Maternity & Valakappu",
+            "title": "Maternity or Valakappu Shoot",
             "text": "Graceful maternity portraits and traditional Valakappu ceremonies, beautifully captured."
           },
           {
-            "title": "Cake Smash",
-            "text": "Playful first-birthday cake smash sessions full of colour and giggles."
+            "title": "Prebday or Cakesmash Shoot",
+            "text": "Pre-birthday portraits and playful cake smash sessions full of colour and giggles."
           },
           {
-            "title": "Birthday",
-            "text": "Birthday parties and milestone celebrations for every age."
+            "title": "Event Shoot",
+            "text": "Weddings, birthdays and celebrations: every ritual, emotion and candid moment, documented in full."
+          },
+          {
+            "title": "Corporate Shoot",
+            "text": "Brand, team and office photography for businesses across Dubai and the UAE."
           }
         ]
       },

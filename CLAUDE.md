@@ -39,8 +39,9 @@ work without it.
 - Story Diaries of Alan: photography & content brand of **Alan Ramesh**,
   Dubai-based Mallu (Malayali) photographer and digital marketer. Site copy
   says "Mallu photographer" (owner's wording).
-- Categories (editable in admin): Photography (Pre & Post Wedding, Wedding,
-  Maternity & Valakappu, Cake Smash, Birthday), Videography (Corporate
+- Categories (editable in admin): Photography (Prewedding or Postwedding
+  shoot, Maternity or Valakappu Shoot, Prebday or Cakesmash Shoot, Event
+  Shoot, Corporate Shoot: owner's wording), Videography (Corporate
   Videography, Events, Reels, Mobile Videography), Reel & AI Video Editing
   (delivered within hours), Social Growth (was Digital Marketing). Photo/video source files are delivered.
 - Contact: +971 52 162 8585 (WhatsApp) · storydiariesofalan@gmail.com ·
