@@ -140,7 +140,7 @@ if ($method === 'POST' && ($in['action'] ?? '') === 'request') {
             . sessions_text($booking['sessions']) . "\n$message\nConfirm or decline it here: " . site_root_url() . "admin/\n",
         $booking['email']
     );
-    email_customer($booking, 'We received your booking request', 'Thank you for your booking request. Alan will check the date and time and email you once it is confirmed:');
+    email_customer($booking, 'We received your booking request', 'Thank you for your booking request. Alan will check the date and time and call or WhatsApp you to confirm:');
     respond(['ok' => true]);
 }
 

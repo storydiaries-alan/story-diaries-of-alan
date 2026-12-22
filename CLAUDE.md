@@ -225,7 +225,7 @@ on promises, red only in type, buttons and accents.
   admin media library: browser-side compression, uploads, delete for good.
   Showreel video/cover now come from the content.
 - 2026-12-22: Booking "What for" is a dropdown (owner's 5 shoot types +
-  Other). Copy: Mallu photographer, Reel & AI Video Editing, Social Growth,
+  Other); confirmation by call/WhatsApp. Copy: Mallu photographer, Reel & AI Video Editing, Social Growth,
   "Reels before your event ends" (shot, spot edited, posted same day).
 
 ## Progress / next steps
