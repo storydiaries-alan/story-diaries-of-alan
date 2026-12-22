@@ -101,7 +101,7 @@
     },
     {
       "title": "Stories that Sell",
-      "text": "Editing based on client selection.",
+      "text": "Content planned with digital marketing in mind, so every frame works for your brand.",
       "image": "assets/img/photos/couple-flowers.webp",
       "alt": "A couple laughing in front of a flower sculpture"
     }
@@ -248,7 +248,7 @@
   "enquiry": {
     "title": "Book your",
     "highlight": "date",
-    "text": "Pick a date and time for each event (eve, wedding, reception…). Alan checks availability and confirms by call or WhatsApp.",
+    "text": "Pick a date and time for each event (eve, wedding, reception…). Alan checks availability and confirms by email.",
     "bar": "Plan your shoot",
     "options": [
       {
@@ -258,7 +258,7 @@
         "text": "Maternity or Valakappu Shoot"
       },
       {
-        "text": "Prebday or Cakesmash Shoot"
+        "text": "Pre-birthday or Cake Smash Shoot"
       },
       {
         "text": "Event Shoot"
@@ -268,7 +268,7 @@
       }
     ],
     "button": "Request booking",
-    "success": "Thank you! Your request is in. Alan will call or WhatsApp you to confirm your slot.",
+    "success": "Thank you! Your request is in. You will get an email as soon as Alan confirms your slot.",
     "popup": "yes"
   },
   "seo": {
