@@ -42,7 +42,8 @@ work without it.
 - Categories (editable in admin): Photography (Prewedding or Postwedding
   shoot, Maternity or Valakappu Shoot, Prebday or Cakesmash Shoot, Event
   Shoot, Corporate Shoot: owner's wording), Videography (Corporate
-  Videography, Events, Reels, Mobile Videography), Reel & AI Video Editing
+  Videography, Event and Live coverage, Reel for Social Media, Mobile
+  Videography), Reel & AI Video Editing
   (delivered within hours), Social Growth (was Digital Marketing). Photo/video source files are delivered.
 - Contact: +971 52 162 8585 (WhatsApp) · storydiariesofalan@gmail.com ·
   instagram.com/story_diaries_of_alan
