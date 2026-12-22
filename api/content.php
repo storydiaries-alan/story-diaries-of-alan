@@ -2,14 +2,13 @@
 require __DIR__ . '/lib.php';
 
 const MEDIA_KEYS = ['image' => PHOTO_PATTERN, 'poster' => PHOTO_PATTERN, 'video' => VIDEO_PATTERN];
-const MAX_STORY_PHOTOS = 5;
 const REEL_PATTERN = '#^https://(www\.)?instagram\.com/([\w.]+/)?(reels?|p|tv)/[\w-]+#';
 const PROFILE_PATTERN = '#^https://[^\s"\'<>]{4,300}$#';
 
 // Allows only nested arrays and short strings; photos and videos must be existing media files.
 function validate(mixed $value, string $key = '', int $depth = 0): void
 {
-    if ($depth > 6) {
+    if ($depth > 8) {
         fail(400, 'Content is nested too deeply.');
     }
     if (is_array($value)) {
@@ -72,12 +71,6 @@ validate_seo($content['seo']);
 foreach ((array) ($content['reels']['items'] ?? []) as $reel) {
     if (!is_array($reel) || !preg_match(REEL_PATTERN, (string) ($reel['url'] ?? ''))) {
         fail(400, 'Reels: paste the full Instagram reel link, e.g. https://www.instagram.com/reel/ABC123/');
-    }
-}
-foreach ((array) ($content['stories']['items'] ?? []) as $story) {
-    $count = is_array($story) ? count((array) ($story['photos'] ?? [])) : 0;
-    if ($count < 1 || $count > MAX_STORY_PHOTOS) {
-        fail(400, 'Stories: every story needs 1 to 5 photos.');
     }
 }
 write_store('content', $content);

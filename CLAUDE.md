@@ -67,7 +67,8 @@ No build step. Needs a web server (fetch + ES modules), not file://.
   (services stack) and 560px (phone).
 - `assets/js/main.js` (module): loads + renders content, active states,
   showreel, GSAP + Lenis motion. `assets/js/booking.js`: booking form (see
-  Booking below). `render.js` also builds the reels (Instagram embeds).
+  Booking below). `assets/js/stories.js`: Stories tiles. `render.js` also
+  builds the reels (Instagram embeds).
 - `admin/`, `api/`: admin panel (see below). `admin/media.js` compresses
   uploads in the browser; `admin/vendor/mediabunny.min.mjs` (Mediabunny
   1.66.8, MPL-2.0, loaded only when a video is uploaded) does the video part.
@@ -96,7 +97,7 @@ file with the same name or change the path in `index.html`.
 | Film strip after intro | `thumbs/*` (all 11) |
 | Services: Photography / Videography / Reels / Marketing | `couple-laugh`, `couple-arches`, `baby-smile`, `baby-burj` |
 | Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers`, `couple-laugh` (4th: Editing based on client selection) + `promise-*.svg` |
-| Stories: Couples / Maternity / Little Ones / Portraits (collage of 5) | `couple-canal`, `maternity-walk`, `baby-bike`; Portraits: `maternity-portrait`, `couple-laugh`, `baby-smile`, `couple-arches`, `baby-birthday` |
+| Stories tiles (photos of the Photography sub-categories) | Prewedding: `couple-canal`, `couple-laugh`, `couple-arches`, `couple-flowers`; Maternity: `maternity-walk`, `maternity-portrait`, `maternity-scan`; Prebday: `baby-birthday`, `baby-smile`, `baby-bike`, `baby-burj`; Event/Corporate: none yet |
 | Showreel (content `showreel.video` / `showreel.poster`) | `assets/video/showreel.mp4` (temporary: full 15.7 s crane/commercial clip, 720p 50fps H.264 CRF 28, ~0.8 MB, no audio: source audio was near-silent) + `photos/showreel-poster.webp` |
 | Phone screen / Footer | `baby-smile` / `couple-flowers` |
 
@@ -112,7 +113,7 @@ the Claude preview, which show the default content).
 - Security: sessions (HttpOnly, SameSite=Strict), CSRF token header, lockout
   after 5 failed logins (15 min), server-side content validation (strings
   only; `image`/`poster`/`video` values must be existing files matching
-  `PHOTO_PATTERN`/`VIDEO_PATTERN` in `api/lib.php`; stories need 1–5 photos).
+  `PHOTO_PATTERN`/`VIDEO_PATTERN` in `api/lib.php`; nesting depth max 8).
 - Runtime data (`content.php`, `auth.php`, JSON behind an `exit` guard) is
   stored in `storydiaries-data/` next to the web root, so Git deploys never
   overwrite it; fallback `api/private/` (git-ignored, `.htaccess` deny).
@@ -185,18 +186,21 @@ them with Instagram's official embed (`embed.js`, loaded only when the
 section is near). Links are validated (site and server). Automatic "latest
 reels" would need a Meta app + Instagram API token: owner chose manual links.
 
-## Stories section
-Pinned full-screen frames (GSAP wipe). "Stories" runs down the left edge;
-each frame has a centred title and caption lines (list, editable). Photos:
-1 fills the screen, 2–5 make a collage (`.story__photos[data-count]` grid
-areas; stacked rows on phones). Admin → Stories: title, captions, photos
-(1–5, each with crop focus), screen-reader description.
+## Stories section (`assets/js/stories.js`)
+5 square tiles (one large 2×2 + four small; on phones the large one spans
+the width) inside a camera viewfinder frame (white REC dot, no red square).
+Every 2.6 s one tile (scattered order) cross-fades with a slow zoom to the
+next photo; its caption is the sub-category name. Photos come from every
+sub-category's `photos` list (Admin → Categories → sub-category → Photos,
+each with crop focus), taken in turn from each sub-category; any number
+works. Runs only while on screen and the tab is visible; static with
+reduced motion; hidden if no photos. Admin → Stories: section title only.
 
 ## Visual concept
 Photos always show in natural colour (owner: no red tint on photos). Motion
-is zoom: services crossfade with a slow zoom-out, promise and story slides
-wipe in zoomed and keep zooming while pinned (GSAP). `.media` = crop frame.
-Also: page film grain, camera viewfinder over stories, instant-print frames
+is zoom: services crossfade with a slow zoom-out, promise slides wipe in
+zoomed and keep zooming while pinned (GSAP); stories tiles cross-fade. `.media` = crop frame.
+Also: page film grain, camera viewfinder around stories, instant-print frames
 on promises, red only in type, buttons and accents.
 
 ## Decisions log
@@ -227,6 +231,9 @@ on promises, red only in type, buttons and accents.
 - 2026-12-22: Stories redesign (side title, centred captions, collages) and
   admin media library: browser-side compression, uploads, delete for good.
   Showreel video/cover now come from the content.
+- 2026-12-22: Stories rebuilt as cross-fading square tiles fed by the
+  Photography sub-category photos (owner's request); pinned story slides,
+  captions and collages removed. Red viewfinder square removed.
 - 2026-12-22: Booking "What for" is a dropdown (owner's 5 shoot types +
   Other). Copy: Mallu photographer, Reel & AI Video Editing, Social Growth,
   "Reels before your event ends" (shot, spot edited, posted same day).

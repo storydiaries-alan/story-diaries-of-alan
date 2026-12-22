@@ -1,5 +1,6 @@
 import { loadContent, render } from "./render.js";
 import { initBooking } from "./booking.js";
+import { initStories } from "./stories.js";
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -116,7 +117,6 @@ function initMotion() {
     });
   };
   pinSlides($(".promises"), $$(".promise"));
-  pinSlides($(".stories"), $$(".story"));
 
   gsap.from(".showreel__frame", {
     scale: 0.86, ease: "none",
@@ -134,6 +134,7 @@ initServices();
 initEditSteps();
 initShowreel();
 initBooking(content);
+initStories(content.services.items);
 
 if (document.documentElement.classList.contains("motion")) {
   if (window.gsap && window.ScrollTrigger && window.Lenis) initMotion();

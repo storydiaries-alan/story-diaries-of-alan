@@ -87,22 +87,6 @@ export function render(c) {
     el.querySelector(":scope > p").textContent = p.text;
   });
 
-  // Stories: one photo fills the frame, 2–5 photos make a collage
-  fill(document.querySelector(".stories"), c.stories.items, (fig, s) => {
-    const photos = fig.querySelector(".story__photos");
-    photos.dataset.count = s.photos.length;
-    photos.append(...s.photos.map((p, i) => {
-      const img = Object.assign(document.createElement("img"), { loading: "lazy", alt: s.photos.length > 1 ? `${s.alt} (${i + 1} of ${s.photos.length})` : s.alt });
-      img.src = p.image;
-      img.style.objectPosition = `center ${p.focus || 50}%`;
-      return Object.assign(document.createElement("span"), { className: "media" }).appendChild(img).parentNode;
-    }));
-    fig.querySelector("h3").textContent = s.label;
-    fig.querySelector(".story__captions").append(...s.captions.map((cap) => Object.assign(document.createElement("li"), { textContent: cap.text })));
-  });
-  // Keep the viewfinder and title above the frames
-  document.querySelector(".stories").append(document.querySelector(".viewfinder"), document.querySelector(".stories__title"));
-
   Object.assign(document.querySelector(".showreel__video"), { src: c.showreel.video, poster: c.showreel.poster });
 
   const steps = c.editing.steps;

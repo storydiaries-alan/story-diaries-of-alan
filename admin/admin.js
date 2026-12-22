@@ -11,7 +11,14 @@ const el = (tag, props = {}, ...children) => {
 // What the editor shows. `key` is a path in the content file; lists hold items with their own fields.
 const FOCUS = [["20", "Top"], ["35", "Upper"], ["50", "Middle"], ["65", "Lower"], ["80", "Bottom"]];
 const DAYS = [["", "Not shown"], ["Mo-Su", "Every day"], ["Mo-Sa", "Monday to Saturday"], ["Mo-Fr", "Monday to Friday"], ["Su-Th", "Sunday to Thursday"]];
-const SUB = { item: "sub-category", titleKey: "title", fields: [{ key: "title", label: "Name" }, { key: "text", label: "Sub text", type: "textarea" }] };
+const SUB = { item: "sub-category", titleKey: "title", fields: [
+  { key: "title", label: "Name" },
+  { key: "text", label: "Sub text", type: "textarea" },
+  { key: "photos", label: "Photos (shown in Stories with this name)", type: "list", item: "photo", titleKey: "image", fields: [
+    { key: "image", label: "Photo", type: "image" },
+    { key: "focus", label: "Keep in view when cropped to a square", type: "select", options: FOCUS },
+  ] },
+] };
 const SCHEMA = [
   { id: "bookings", label: "Bookings", render: () => renderBookings() },
   { id: "media", label: "Photos & videos", render: () => renderMedia() },
@@ -41,18 +48,8 @@ const SCHEMA = [
     ] },
   ] },
   { id: "stories", label: "Stories", fields: [
-    { key: "stories.title", label: "Side title (runs down the left edge)" },
-    { key: "stories.items", label: "Stories", type: "list", item: "story", titleKey: "label", fields: [
-      { key: "label", label: "Title (centre of the frame)" },
-      { key: "captions", label: "Captions (small lines under the title)", type: "list", item: "caption", titleKey: "text", fields: [
-        { key: "text", label: "Caption" },
-      ] },
-      { key: "photos", label: "Photos: 1 fills the screen, 2 to 5 make a collage", type: "list", item: "photo", titleKey: "image", min: 1, max: 5, fields: [
-        { key: "image", label: "Photo", type: "image" },
-        { key: "focus", label: "Keep in view when cropped", type: "select", options: FOCUS },
-      ] },
-      { key: "alt", label: "Photo description (for screen readers)" },
-    ] },
+    { key: "stories.title", label: "Section title" },
+    { type: "heading", label: "Photos", hint: "Stories shows 5 square tiles that keep changing, one photo at a time, with the sub-category name on each photo. Add photos in Categories → open a category → open a sub-category → Photos. Any number of photos works." },
   ] },
   { id: "reels", label: "Showreel & reels", fields: [
     { key: "showreel.title", label: "Showreel title" },
@@ -465,7 +462,7 @@ function renderCard(field, items, item, i, redraw) {
   };
 
   field.fields.forEach((f) =>
-    cardBody.append(f.type === "list" ? renderList(f, item[f.key]) : renderInput(f, item, f.key === field.titleKey ? () => (toggle.textContent = titleOf()) : null))
+    cardBody.append(f.type === "list" ? renderList(f, (item[f.key] ??= [])) : renderInput(f, item, f.key === field.titleKey ? () => (toggle.textContent = titleOf()) : null))
   );
   return el("div", { className: "card" },
     el("div", { className: "card__head" },

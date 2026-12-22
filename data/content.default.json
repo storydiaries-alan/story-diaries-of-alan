@@ -26,23 +26,75 @@
         "subs": [
           {
             "title": "Prewedding or Postwedding shoot",
-            "text": "Save-the-dates and after-wedding stories at Dubai's most cinematic locations."
+            "text": "Save-the-dates and after-wedding stories at Dubai's most cinematic locations.",
+            "photos": [
+              {
+                "image": "assets/img/photos/couple-canal.webp",
+                "focus": "50"
+              },
+              {
+                "image": "assets/img/photos/couple-laugh.webp",
+                "focus": "35"
+              },
+              {
+                "image": "assets/img/photos/couple-arches.webp",
+                "focus": "50"
+              },
+              {
+                "image": "assets/img/photos/couple-flowers.webp",
+                "focus": "35"
+              }
+            ]
           },
           {
             "title": "Maternity or Valakappu Shoot",
-            "text": "Graceful maternity portraits and traditional Valakappu ceremonies, beautifully captured."
+            "text": "Graceful maternity portraits and traditional Valakappu ceremonies, beautifully captured.",
+            "photos": [
+              {
+                "image": "assets/img/photos/maternity-walk.webp",
+                "focus": "35"
+              },
+              {
+                "image": "assets/img/photos/maternity-portrait.webp",
+                "focus": "50"
+              },
+              {
+                "image": "assets/img/photos/maternity-scan.webp",
+                "focus": "50"
+              }
+            ]
           },
           {
             "title": "Prebday or Cakesmash Shoot",
-            "text": "Pre-birthday portraits and playful cake smash sessions full of colour and giggles."
+            "text": "Pre-birthday portraits and playful cake smash sessions full of colour and giggles.",
+            "photos": [
+              {
+                "image": "assets/img/photos/baby-birthday.webp",
+                "focus": "50"
+              },
+              {
+                "image": "assets/img/photos/baby-smile.webp",
+                "focus": "35"
+              },
+              {
+                "image": "assets/img/photos/baby-bike.webp",
+                "focus": "80"
+              },
+              {
+                "image": "assets/img/photos/baby-burj.webp",
+                "focus": "65"
+              }
+            ]
           },
           {
             "title": "Event Shoot",
-            "text": "Weddings, birthdays and celebrations: every ritual, emotion and candid moment, documented in full."
+            "text": "Weddings, birthdays and celebrations: every ritual, emotion and candid moment, documented in full.",
+            "photos": []
           },
           {
             "title": "Corporate Shoot",
-            "text": "Brand, team and office photography for businesses across Dubai and the UAE."
+            "text": "Brand, team and office photography for businesses across Dubai and the UAE.",
+            "photos": []
           }
         ]
       },
@@ -54,19 +106,23 @@
         "subs": [
           {
             "title": "Corporate Videography",
-            "text": "Brand films, interviews and on-site coverage for businesses and projects."
+            "text": "Brand films, interviews and on-site coverage for businesses and projects.",
+            "photos": []
           },
           {
             "title": "Event and Live coverage",
-            "text": "Multi-camera coverage, from launches and conferences to private celebrations."
+            "text": "Multi-camera coverage, from launches and conferences to private celebrations.",
+            "photos": []
           },
           {
             "title": "Reel for Social Media",
-            "text": "Short vertical videos shot and edited for Instagram, TikTok and Shorts."
+            "text": "Short vertical videos shot and edited for Instagram, TikTok and Shorts.",
+            "photos": []
           },
           {
             "title": "Mobile Videography",
-            "text": "Fast, lightweight mobile shoots for quick, social-ready content."
+            "text": "Fast, lightweight mobile shoots for quick, social-ready content.",
+            "photos": []
           }
         ]
       },
@@ -113,106 +169,7 @@
     }
   ],
   "stories": {
-    "title": "Stories",
-    "items": [
-      {
-        "label": "Couples",
-        "captions": [
-          {
-            "text": "Pre & post wedding"
-          },
-          {
-            "text": "Dubai Water Canal"
-          },
-          {
-            "text": "Golden hour"
-          }
-        ],
-        "alt": "A couple by the water in Dubai",
-        "photos": [
-          {
-            "image": "assets/img/photos/couple-canal.webp",
-            "focus": "35"
-          }
-        ]
-      },
-      {
-        "label": "Maternity",
-        "captions": [
-          {
-            "text": "Maternity & Valakappu"
-          },
-          {
-            "text": "Jumeirah beach"
-          },
-          {
-            "text": "Soft morning light"
-          }
-        ],
-        "alt": "Maternity shoot on the beach",
-        "photos": [
-          {
-            "image": "assets/img/photos/maternity-walk.webp",
-            "focus": "35"
-          }
-        ]
-      },
-      {
-        "label": "Little Ones",
-        "captions": [
-          {
-            "text": "Cake smash & birthdays"
-          },
-          {
-            "text": "Downtown Dubai"
-          },
-          {
-            "text": "Play first, pose later"
-          }
-        ],
-        "alt": "Toddler on a balance bike in front of the Burj Khalifa",
-        "photos": [
-          {
-            "image": "assets/img/photos/baby-bike.webp",
-            "focus": "80"
-          }
-        ]
-      },
-      {
-        "label": "Portraits",
-        "captions": [
-          {
-            "text": "Couples, families, little ones"
-          },
-          {
-            "text": "Real moments, natural light"
-          }
-        ],
-        "alt": "Portraits by Story Diaries",
-        "photos": [
-          {
-            "image": "assets/img/photos/maternity-portrait.webp",
-            "focus": "50"
-          },
-          {
-            "image": "assets/img/photos/couple-laugh.webp",
-            "focus": "35"
-          },
-          {
-            "image": "assets/img/photos/baby-smile.webp",
-            "focus": "35"
-          },
-          {
-            "image": "assets/img/photos/couple-arches.webp",
-            "focus": "50"
-          },
-          {
-            "image": "assets/img/photos/baby-birthday.webp",
-            "focus": "50"
-          }
-        ]
-      }
-    ]
+    "title": "Stories"
   },
   "showreel": {
     "title": "Showreel",
