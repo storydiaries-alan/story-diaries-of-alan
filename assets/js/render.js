@@ -123,11 +123,6 @@ export function render(c) {
     [a.href, a.textContent] = links[a.dataset.link];
   });
 
-  // Booking "What for" suggestions: every sub-category (or the category itself)
-  document.querySelector("#service-list").append(
-    ...services.flatMap((s) => (s.subs.length ? s.subs.map((sub) => `${s.title} — ${sub.title}`) : [s.title])).map((label) => new Option(label))
-  );
-
   renderReels(c.reels.items);
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
 }

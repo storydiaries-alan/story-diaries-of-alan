@@ -37,11 +37,12 @@ work without it.
 
 ## Brand
 - Story Diaries of Alan: photography & content brand of **Alan Ramesh**,
-  Dubai-based Malayali photographer and digital marketer.
+  Dubai-based Mallu (Malayali) photographer and digital marketer. Site copy
+  says "Mallu photographer" (owner's wording).
 - Categories (editable in admin): Photography (Pre & Post Wedding, Wedding,
   Maternity & Valakappu, Cake Smash, Birthday), Videography (Corporate
-  Videography, Events, Reels, Mobile Videography), Reel Editing (delivered
-  within hours), Digital Marketing. Photo/video source files are delivered.
+  Videography, Events, Reels, Mobile Videography), Reel & AI Video Editing
+  (delivered within hours), Social Growth (was Digital Marketing). Photo/video source files are delivered.
 - Contact: +971 52 162 8585 (WhatsApp) · storydiariesofalan@gmail.com ·
   instagram.com/story_diaries_of_alan
 - Colours: black base `#070707`, red text `#e3262f`, white `#f4f1ea`.
@@ -158,9 +159,9 @@ Output built in `api/seo.php`, served by `index.php` (Hostinger only):
 
 ## Booking (`api/booking.php`, `assets/js/booking.js`)
 - One form (template `#t-booking`) is built into the popup and the section
-  above the footer. A request has 1–10 events (what for: pick from the
-  services list via `<datalist>` or type; date; time) + name, phone, email,
-  message. "+ Add another event" covers eve / wedding / reception.
+  above the footer. A request has 1–10 events (what for: dropdown of shoots
+  from Admin → Booking form `enquiry.options`, plus "Other" which shows a
+  text field; date; time) + name, phone, email, message. "+ Add another event" covers eve / wedding / reception.
 - Quick bar after the hero (what for + date) opens the popup pre-filled.
   Popup also opens 6 s after load (Admin → Booking form: on/off); once a
   visitor closes it, it rests for a day (localStorage).
@@ -223,6 +224,9 @@ on promises, red only in type, buttons and accents.
 - 2026-12-22: Stories redesign (side title, centred captions, collages) and
   admin media library: browser-side compression, uploads, delete for good.
   Showreel video/cover now come from the content.
+- 2026-12-22: Booking "What for" is a dropdown (owner's 5 shoot types +
+  Other). Copy: Mallu photographer, Reel & AI Video Editing, Social Growth,
+  "Reels before your event ends" (shot, spot edited, posted same day).
 
 ## Progress / next steps
 - [x] Build first version and preview.

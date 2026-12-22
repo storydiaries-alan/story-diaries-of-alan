@@ -90,6 +90,9 @@ const SCHEMA = [
     { key: "enquiry.highlight", label: "Title: last word (white)" },
     { key: "enquiry.text", label: "Text under the title", type: "textarea" },
     { key: "enquiry.bar", label: "Quick booking bar (after the hero)" },
+    { key: "enquiry.options", label: "“What for” dropdown (the form adds “Other” for anything else)", type: "list", item: "shoot", titleKey: "text", fields: [
+      { key: "text", label: "Shoot" },
+    ] },
     { key: "enquiry.button", label: "Send button" },
     { key: "enquiry.success", label: "Thank-you message after sending", type: "textarea" },
   ] },

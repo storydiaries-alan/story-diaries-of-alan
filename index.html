@@ -59,7 +59,7 @@
     <!-- Quick booking bar: opens the booking popup with these filled in -->
     <form class="quickbook" aria-label="Quick booking">
       <p class="quickbook__label" data-c="enquiry.bar"></p>
-      <label>What for<input name="service" list="service-list" placeholder="Wedding, birthday…" autocomplete="off"></label>
+      <label>What for<select name="service"></select></label>
       <label>Date<input name="date" type="date"></label>
       <button class="btn btn--red" type="submit" data-c="enquiry.button"></button>
     </form>
@@ -222,7 +222,6 @@
   </dialog>
 
   <!-- Booking form, built by assets/js/booking.js into every [data-booking] -->
-  <datalist id="service-list"></datalist>
   <template id="t-booking">
     <div class="booking">
       <form class="booking__form" novalidate>
@@ -245,7 +244,8 @@
   <template id="t-session">
     <fieldset class="session">
       <legend></legend>
-      <label class="session__what">What for<input name="service" list="service-list" placeholder="Choose or type" autocomplete="off" maxlength="120" required></label>
+      <label class="session__what">What for<select name="service" required></select></label>
+      <label class="session__other" hidden>Tell us what for<input name="other" maxlength="120" autocomplete="off"></label>
       <label>Date<input name="date" type="date" required></label>
       <label>Time<input name="time" type="time" required></label>
       <button class="session__remove" type="button" aria-label="Remove this event">×</button>

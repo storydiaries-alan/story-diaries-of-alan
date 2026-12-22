@@ -12,8 +12,8 @@
     "tagline": "Every frame is a page. Every client, a new chapter."
   },
   "intro": {
-    "text": "Story Diaries of Alan is the photography and content creation brand of Alan Ramesh, a Dubai-based Malayali photographer and digital marketer turning real moments into stories people remember.",
-    "note": "Photography · Videography · Reel Editing · Digital Marketing"
+    "text": "Story Diaries of Alan is the photography and content creation brand of Alan Ramesh, a Dubai-based Mallu photographer and digital marketer turning real moments into stories people remember.",
+    "note": "Photography · Videography · Reel & AI Video Editing · Social Growth"
   },
   "services": {
     "label": "What we do",
@@ -71,14 +71,14 @@
         ]
       },
       {
-        "title": "Reel Editing",
+        "title": "Reel & AI Video Editing",
         "text": "Trend-ready reels cut to the beat, colour graded and captioned for Instagram, TikTok and Shorts.",
         "perk": "Reels delivered within hours",
         "image": "assets/img/photos/baby-smile.webp",
         "subs": []
       },
       {
-        "title": "Digital Marketing",
+        "title": "Social Growth",
         "text": "Content strategy, Instagram growth and campaigns that turn views into real enquiries.",
         "perk": "Planned content that works for your brand",
         "image": "assets/img/photos/baby-burj.webp",
@@ -88,8 +88,8 @@
   },
   "promises": [
     {
-      "title": "Reels in Hours",
-      "text": "Shot today, posted today. Edited reels delivered within hours, not weeks.",
+      "title": "Reels before your event ends",
+      "text": "Shot, spot edited and posted on the same day.",
       "image": "assets/img/photos/baby-birthday.webp",
       "alt": "A first-birthday shoot under the Burj Khalifa"
     },
@@ -250,6 +250,23 @@
     "highlight": "date",
     "text": "Pick a date and time for each event (eve, wedding, reception…). Alan checks availability and confirms by email.",
     "bar": "Plan your shoot",
+    "options": [
+      {
+        "text": "Prewedding or Postwedding Shoot"
+      },
+      {
+        "text": "Maternity or Valakappu Shoot"
+      },
+      {
+        "text": "Pre-birthday or Cake Smash Shoot"
+      },
+      {
+        "text": "Event Shoot"
+      },
+      {
+        "text": "Corporate Shoot"
+      }
+    ],
     "button": "Request booking",
     "success": "Thank you! Your request is in. You will get an email as soon as Alan confirms your slot.",
     "popup": "yes"

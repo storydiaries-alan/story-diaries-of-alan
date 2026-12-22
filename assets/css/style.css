@@ -328,12 +328,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
 
 /* Booking: quick bar after the hero, section above the footer, popup */
 :is(.booking, .quickbook) label { display: grid; gap: .35rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
-:is(.booking, .quickbook) :is(input, textarea) {
+:is(.booking, .quickbook) :is(input, textarea, select) {
   width: 100%; padding: .5rem 0; border: 0; border-bottom: 1px solid rgb(244 241 234 / .25); border-radius: 0;
   background: none; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--white); color-scheme: dark;
 }
-:is(.booking, .quickbook) :is(input, textarea):focus { outline: none; border-bottom-color: var(--red); }
-.booking :is(input, textarea):user-invalid { border-bottom-color: var(--red); }
+:is(.booking, .quickbook) :is(input, textarea, select):focus { outline: none; border-bottom-color: var(--red); }
+.booking :is(input, textarea, select):user-invalid { border-bottom-color: var(--red); }
+:is(.booking, .quickbook) select {
+  appearance: none; padding-right: 1.5rem; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e3262f' stroke-width='1.5'/%3E%3C/svg%3E") right .2rem center no-repeat;
+}
+:is(.booking, .quickbook) option { background: #111; color: var(--white); }
 .booking textarea { resize: vertical; }
 
 .quickbook {
@@ -356,7 +361,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
   background: none; color: var(--grey); font-size: 1.2rem; line-height: 1;
 }
 .session__remove:hover { color: var(--red); }
-.session__busy { grid-column: 1 / -1; color: #f0b429; font-size: .8rem; }
+.session__other, .session__busy { grid-column: 1 / -1; }
+.session__busy { color: #f0b429; font-size: .8rem; }
 .session__busy:empty { display: none; }
 .booking__add { justify-self: start; padding: .3rem 0; border: 0; background: none; color: var(--white); font-size: .8rem; letter-spacing: .08em; }
 .booking__add span { color: var(--grey); }

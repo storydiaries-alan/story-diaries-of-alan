@@ -26,8 +26,13 @@ const rememberPopupClosed = () => {
   }
 };
 
+const OTHER = "Other";
+
 export function initBooking({ enquiry, contact }) {
   const dialog = $(".enquiry");
+  // "What for" dropdown: shoots from Admin → Booking form, plus Other (typed in)
+  const fillServices = (select) =>
+    select.append(new Option("Choose a shoot", ""), ...enquiry.options.map((o) => new Option(o.text)), new Option("Other (type it in)", OTHER));
   let booked = null; // confirmed { date, time } slots; null = no booking server
 
   const sendWhatsApp = ({ name, phone, email, message, sessions }) => {
@@ -63,13 +68,25 @@ export function initBooking({ enquiry, contact }) {
     };
     const addSession = (values = {}) => {
       const row = $("#t-session").content.firstElementChild.cloneNode(true);
+      const what = $("[name=service]", row);
+      const other = $("[name=other]", row);
+      const syncOther = () => {
+        other.parentElement.hidden = what.value !== OTHER;
+        other.required = what.value === OTHER;
+      };
+      fillServices(what);
+      what.addEventListener("change", () => {
+        syncOther();
+        if (other.required) other.focus();
+      });
       $("[name=date]", row).min = today();
       Object.entries(values).forEach(([name, value]) => value && ($(`[name=${name}]`, row).value = value));
+      syncOther();
       $("[name=date]", row).addEventListener("change", () => showBusy(row));
       $(".session__remove", row).addEventListener("click", () => {
         row.remove();
         renumber();
-        $("input", list).focus();
+        $("select", list).focus();
       });
       list.append(row);
       renumber();
@@ -86,11 +103,11 @@ export function initBooking({ enquiry, contact }) {
     };
 
     form.addEventListener("input", () => (error.textContent = ""));
-    $(".booking__add", form).addEventListener("click", () => $("input", addSession()).focus());
+    $(".booking__add", form).addEventListener("click", () => $("select", addSession()).focus());
     $("button", done).addEventListener("click", () => {
       done.hidden = true;
       form.hidden = false;
-      $("input", form).focus();
+      $("select", form).focus();
     });
 
     form.addEventListener("submit", async (e) => {
@@ -102,7 +119,7 @@ export function initBooking({ enquiry, contact }) {
       }
       const field = (name) => $(`[name=${name}]`, form).value.trim();
       const sessions = $$(".session", list).map((row) => ({
-        service: $("[name=service]", row).value.trim(),
+        service: $("[name=service]", row).value === OTHER ? $("[name=other]", row).value.trim() : $("[name=service]", row).value,
         date: $("[name=date]", row).value,
         time: $("[name=time]", row).value,
       }));
@@ -169,9 +186,10 @@ export function initBooking({ enquiry, contact }) {
   const dialogForm = forms.find((f) => dialog.contains(f.form));
   const quick = $(".quickbook");
   quick.date.min = today();
+  fillServices(quick.service);
   quick.addEventListener("submit", (e) => {
     e.preventDefault();
-    dialogForm.reset({ service: quick.service.value.trim(), date: quick.date.value });
+    dialogForm.reset({ service: quick.service.value, date: quick.date.value });
     quick.reset();
     open();
   });
