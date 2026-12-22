@@ -10,6 +10,10 @@ const RESET_TTL = 3600;
 const RESET_COOLDOWN = 120;
 const STORE_GUARD = "<?php exit; ?>\n"; // stored files print nothing if requested over HTTP
 const DEFAULT_CONTENT = __DIR__ . '/../data/content.default.json';
+const SITE_ROOT = __DIR__ . '/..';
+// Media the content may point to: built-in files from Git or files uploaded in the admin.
+const PHOTO_PATTERN = '#^(assets/img/photos|uploads)/[\w-]+\.(webp|jpe?g|png)$#';
+const VIDEO_PATTERN = '#^(assets/video|uploads)/[\w-]+\.mp4$#';
 // SEO values go into page tags and scripts, so each must have an exact shape.
 const SEO_RULES = [
     'siteUrl' => ['#^(https?://[a-z0-9.-]+(:\d+)?(/[\w.~-]+)*/)?$#i', 'Website address should look like https://storydiariesofalan.com/'],

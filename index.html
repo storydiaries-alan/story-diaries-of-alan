@@ -120,9 +120,9 @@
 
     <section class="stories" id="stories" aria-labelledby="stories-title">
       <template>
-        <figure class="story media">
-          <img loading="lazy">
-          <figcaption></figcaption>
+        <figure class="story">
+          <div class="story__photos"></div>
+          <figcaption class="story__text"><h3></h3><ul class="story__captions"></ul></figcaption>
         </figure>
       </template>
       <div class="viewfinder" aria-hidden="true"><span>REC · ISO 400 · f/1.8 · 1/250</span></div>
@@ -135,8 +135,8 @@
         <p data-c="showreel.text"></p>
       </div>
       <div class="showreel__frame">
-        <!-- Replace assets/video/showreel.mp4 with the final showreel -->
-        <video class="showreel__video" src="assets/video/showreel.mp4" poster="assets/img/photos/showreel-poster.webp" playsinline preload="metadata"></video>
+        <!-- Video and cover come from the content (Admin → Showreel & reels) -->
+        <video class="showreel__video" playsinline preload="metadata"></video>
         <button class="showreel__play" type="button" aria-label="Play showreel">Play</button>
       </div>
     </section>

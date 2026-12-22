@@ -111,33 +111,108 @@
     "items": [
       {
         "label": "Couples",
-        "image": "assets/img/photos/couple-canal.webp",
+        "captions": [
+          {
+            "text": "Pre & post wedding"
+          },
+          {
+            "text": "Dubai Water Canal"
+          },
+          {
+            "text": "Golden hour"
+          }
+        ],
         "alt": "A couple by the water in Dubai",
-        "focus": "35"
+        "photos": [
+          {
+            "image": "assets/img/photos/couple-canal.webp",
+            "focus": "35"
+          }
+        ]
       },
       {
         "label": "Maternity",
-        "image": "assets/img/photos/maternity-walk.webp",
+        "captions": [
+          {
+            "text": "Maternity & Valakappu"
+          },
+          {
+            "text": "Jumeirah beach"
+          },
+          {
+            "text": "Soft morning light"
+          }
+        ],
         "alt": "Maternity shoot on the beach",
-        "focus": "40"
+        "photos": [
+          {
+            "image": "assets/img/photos/maternity-walk.webp",
+            "focus": "35"
+          }
+        ]
       },
       {
         "label": "Little Ones",
-        "image": "assets/img/photos/baby-bike.webp",
+        "captions": [
+          {
+            "text": "Cake smash & birthdays"
+          },
+          {
+            "text": "Downtown Dubai"
+          },
+          {
+            "text": "Play first, pose later"
+          }
+        ],
         "alt": "Toddler on a balance bike in front of the Burj Khalifa",
-        "focus": "80"
+        "photos": [
+          {
+            "image": "assets/img/photos/baby-bike.webp",
+            "focus": "80"
+          }
+        ]
       },
       {
         "label": "Portraits",
-        "image": "assets/img/photos/maternity-portrait.webp",
-        "alt": "Maternity portrait by the sea",
-        "focus": "45"
+        "captions": [
+          {
+            "text": "Couples, families, little ones"
+          },
+          {
+            "text": "Real moments, natural light"
+          }
+        ],
+        "alt": "Portraits by Story Diaries",
+        "photos": [
+          {
+            "image": "assets/img/photos/maternity-portrait.webp",
+            "focus": "50"
+          },
+          {
+            "image": "assets/img/photos/couple-laugh.webp",
+            "focus": "35"
+          },
+          {
+            "image": "assets/img/photos/baby-smile.webp",
+            "focus": "35"
+          },
+          {
+            "image": "assets/img/photos/couple-arches.webp",
+            "focus": "50"
+          },
+          {
+            "image": "assets/img/photos/baby-birthday.webp",
+            "focus": "50"
+          }
+        ]
       }
     ]
   },
   "showreel": {
     "title": "Showreel",
-    "text": "Cinematic motion for brands, events and people. A glimpse of our commercial work."
+    "text": "Cinematic motion for brands, events and people. A glimpse of our commercial work.",
+    "video": "assets/video/showreel.mp4",
+    "poster": "assets/img/photos/showreel-poster.webp"
   },
   "reels": {
     "title": "Latest reels",

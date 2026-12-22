@@ -1,0 +1,5 @@
+# Files uploaded in the admin: serve photos and MP4 videos only, never run or list anything.
+Options -Indexes
+<FilesMatch "\.(?!(webp|jpe?g|png|mp4)$)[^.]+$">
+  Require all denied
+</FilesMatch>

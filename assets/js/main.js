@@ -109,11 +109,10 @@ function initMotion() {
     slides.forEach((slide, i) => {
       if (i) {
         tl.fromTo(slide, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "none" })
-          .from($("img", slide), { scale: 1.25, ease: "none" }, "<");
-        const heading = $("h2", slide);
-        if (heading) tl.from(heading, { yPercent: 60, ease: "none" }, "<");
+          .from($$("img", slide), { scale: 1.25, ease: "none" }, "<")
+          .from($$("h2, h3, li", slide), { yPercent: 60, opacity: 0, stagger: 0.08, ease: "none" }, "<");
       }
-      tl.to($(slide.matches(".media") ? "img" : ".media img", slide), { scale: 1.1, ease: "none" });
+      tl.to($$(".media img", slide), { scale: 1.1, ease: "none" });
     });
   };
   pinSlides($(".promises"), $$(".promise"));

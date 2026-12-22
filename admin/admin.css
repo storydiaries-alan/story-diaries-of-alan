@@ -103,7 +103,15 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--r
 .serp__links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .4rem; padding-top: .6rem; border-top: 1px solid #e5e5e5; color: #70757a; font-size: 13px; }
 .serp__links a { color: #1a0dab; }
 .picker { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: .75rem; align-items: center; }
-.picker img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: var(--line); }
+.picker :is(img, video) { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; background: var(--line); }
+.picker__controls { display: grid; gap: .5rem; }
+.picker__upload { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.media { display: grid; gap: 1rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 1rem; }
+.tile { display: grid; align-content: start; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.tile :is(img, video) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.tile figcaption { display: grid; justify-items: start; gap: .35rem; padding: .8rem; min-width: 0; }
+.tile strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 
 /* Bookings */
 .tab__count { margin-left: .5rem; padding: .05rem .5rem; border-radius: 999px; background: var(--red); color: var(--text); font-size: .75rem; font-weight: 600; }

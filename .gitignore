@@ -1,3 +1,6 @@
 # Admin runtime data (saved content, password) — never commit
 api/private/*
 !api/private/.htaccess
+# Photos and videos uploaded in the admin live only on the server
+uploads/*
+!uploads/.htaccess

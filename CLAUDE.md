@@ -64,7 +64,11 @@ No build step. Needs a web server (fetch + ES modules), not file://.
 - `assets/js/main.js` (module): loads + renders content, active states,
   showreel, GSAP + Lenis motion. `assets/js/booking.js`: booking form (see
   Booking below). `render.js` also builds the reels (Instagram embeds).
-- `admin/`, `api/`: admin panel (see below).
+- `admin/`, `api/`: admin panel (see below). `admin/media.js` compresses
+  uploads in the browser; `admin/vendor/mediabunny.min.mjs` (Mediabunny
+  1.66.8, MPL-2.0, loaded only when a video is uploaded) does the video part.
+- `uploads/`: files uploaded in the admin (Hostinger only, git-ignored;
+  `uploads/.htaccess` serves only photos/MP4 and never runs scripts).
 - `index.php` + `.htaccess` (Hostinger only): serves `index.html` with the
   `<!--SEO-->…<!--/SEO-->` head block replaced by tags from Admin → SEO, and
   answers `robots.txt` / `sitemap.xml`. Static hosts use the block as-is.
@@ -88,8 +92,8 @@ file with the same name or change the path in `index.html`.
 | Film strip after intro | `thumbs/*` (all 11) |
 | Services: Photography / Videography / Reels / Marketing | `couple-laugh`, `couple-arches`, `baby-smile`, `baby-burj` |
 | Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers` + `promise-*.svg` |
-| Stories: Couples / Maternity / Little Ones / Portraits | `couple-canal`, `maternity-walk`, `baby-bike`, `maternity-portrait` |
-| Showreel | `assets/video/showreel.mp4` (temporary: full 15.7 s crane/commercial clip, 720p 50fps H.264 CRF 28, ~0.8 MB, no audio: source audio was near-silent) + `photos/showreel-poster.webp` |
+| Stories: Couples / Maternity / Little Ones / Portraits (collage of 5) | `couple-canal`, `maternity-walk`, `baby-bike`; Portraits: `maternity-portrait`, `couple-laugh`, `baby-smile`, `couple-arches`, `baby-birthday` |
+| Showreel (content `showreel.video` / `showreel.poster`) | `assets/video/showreel.mp4` (temporary: full 15.7 s crane/commercial clip, 720p 50fps H.264 CRF 28, ~0.8 MB, no audio: source audio was near-silent) + `photos/showreel-poster.webp` |
 | Phone screen / Footer | `baby-smile` / `couple-flowers` |
 
 `maternity-scan`: text on the ultrasound print is blurred for privacy.
@@ -103,13 +107,29 @@ the Claude preview, which show the default content).
   `site_url` in `api/config.php` once the domain is live.
 - Security: sessions (HttpOnly, SameSite=Strict), CSRF token header, lockout
   after 5 failed logins (15 min), server-side content validation (strings
-  only, photos must exist in `assets/img/photos`).
+  only; `image`/`poster`/`video` values must be existing files matching
+  `PHOTO_PATTERN`/`VIDEO_PATTERN` in `api/lib.php`; stories need 1–5 photos).
 - Runtime data (`content.php`, `auth.php`, JSON behind an `exit` guard) is
   stored in `storydiaries-data/` next to the web root, so Git deploys never
   overwrite it; fallback `api/private/` (git-ignored, `.htaccess` deny).
 - Site loads `api/content.php` (saved content) and falls back to
-  `data/content.default.json`. New photos: upload to `assets/img/photos/`
-  (via Git or Hostinger file manager) and they appear in the admin pickers.
+  `data/content.default.json`.
+- Photos & videos tab (`api/media.php`): library of built-in files (Git:
+  `assets/img/photos`, `assets/video`) and uploads (`uploads/`), with size,
+  "Used in …" per tab, upload, Delete and "Delete unused uploads". Every
+  photo field also has "Upload new photo"; the showreel field takes a video.
+- Compression happens in the admin's browser before upload: photos to max
+  2400 px WebP q0.8 (JPEG if the browser has no WebP encoder; also strips
+  EXIF/GPS), videos to 720p (short side) H.264 MP4 with AAC (Opus where the
+  browser has no AAC encoder, e.g. Chrome on Linux) plus an automatic cover
+  image. Browsers without WebCodecs video encoding are asked whether to
+  upload the original MP4 as-is.
+- Server checks: logged in + CSRF, real image (getimagesize, max 4000 px,
+  10 MB) or MP4 (`ftyp`, 300 MB), random file name. Delete removes the file
+  from disk for good; only uploads can be deleted (built-in files live in
+  Git) and only when no saved content uses them (409 otherwise; the admin
+  asks to save first). Hostinger: PHP `upload_max_filesize` and
+  `post_max_size` must allow the video size (hPanel → PHP options).
 - Editor: sections from `SCHEMA` in `admin/admin.js`; add fields there and in
   the default content to make more text editable.
 - Tested locally with `php -S` + Playwright: login, forced change, edit,
@@ -161,6 +181,13 @@ them with Instagram's official embed (`embed.js`, loaded only when the
 section is near). Links are validated (site and server). Automatic "latest
 reels" would need a Meta app + Instagram API token: owner chose manual links.
 
+## Stories section
+Pinned full-screen frames (GSAP wipe). "Stories" runs down the left edge;
+each frame has a centred title and caption lines (list, editable). Photos:
+1 fills the screen, 2–5 make a collage (`.story__photos[data-count]` grid
+areas; stacked rows on phones). Admin → Stories: title, captions, photos
+(1–5, each with crop focus), screen-reader description.
+
 ## Visual concept
 Photos always show in natural colour (owner: no red tint on photos). Motion
 is zoom: services crossfade with a slow zoom-out, promise and story slides
@@ -193,6 +220,9 @@ on promises, red only in type, buttons and accents.
 - 2026-12-22: Red "darkroom" tint removed from all photos (hero, services,
   slides, film strip, footer): owner found it unattractive. Zoom kept.
   Tablet layout pass (768–1180px).
+- 2026-12-22: Stories redesign (side title, centred captions, collages) and
+  admin media library: browser-side compression, uploads, delete for good.
+  Showreel video/cover now come from the content.
 
 ## Progress / next steps
 - [x] Build first version and preview.

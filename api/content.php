@@ -1,12 +1,12 @@
 <?php
 require __DIR__ . '/lib.php';
 
-const PHOTO_DIR = 'assets/img/photos';
-const PHOTO_PATTERN = '#^assets/img/photos/[\w-]+\.(webp|jpe?g|png)$#';
+const MEDIA_KEYS = ['image' => PHOTO_PATTERN, 'poster' => PHOTO_PATTERN, 'video' => VIDEO_PATTERN];
+const MAX_STORY_PHOTOS = 5;
 const REEL_PATTERN = '#^https://(www\.)?instagram\.com/([\w.]+/)?(reels?|p|tv)/[\w-]+#';
 const PROFILE_PATTERN = '#^https://[^\s"\'<>]{4,300}$#';
 
-// Allows only nested arrays and short strings; photos must be files in assets/img/photos.
+// Allows only nested arrays and short strings; photos and videos must be existing media files.
 function validate(mixed $value, string $key = '', int $depth = 0): void
 {
     if ($depth > 6) {
@@ -21,8 +21,8 @@ function validate(mixed $value, string $key = '', int $depth = 0): void
     if (!is_string($value) || mb_strlen($value) > MAX_TEXT_LENGTH) {
         fail(400, 'Some text is too long or invalid.');
     }
-    if ($key === 'image' && (!preg_match(PHOTO_PATTERN, $value) || !is_file(__DIR__ . "/../$value"))) {
-        fail(400, 'Please choose a photo for every item.');
+    if (isset(MEDIA_KEYS[$key]) && (!preg_match(MEDIA_KEYS[$key], $value) || !is_file(SITE_ROOT . "/$value"))) {
+        fail(400, $key === 'video' ? 'Please choose a video for the showreel.' : 'Please choose a photo for every item.');
     }
 }
 
@@ -49,13 +49,6 @@ function validate_seo(mixed &$seo): void
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    if (isset($_GET['photos'])) {
-        $photos = array_values(array_filter(
-            array_map('basename', glob(__DIR__ . '/../' . PHOTO_DIR . '/*') ?: []),
-            fn ($name) => preg_match(PHOTO_PATTERN, PHOTO_DIR . "/$name")
-        ));
-        respond(array_map(fn ($name) => PHOTO_DIR . "/$name", $photos));
-    }
     respond(site_content());
 }
 
@@ -79,6 +72,12 @@ validate_seo($content['seo']);
 foreach ((array) ($content['reels']['items'] ?? []) as $reel) {
     if (!is_array($reel) || !preg_match(REEL_PATTERN, (string) ($reel['url'] ?? ''))) {
         fail(400, 'Reels: paste the full Instagram reel link, e.g. https://www.instagram.com/reel/ABC123/');
+    }
+}
+foreach ((array) ($content['stories']['items'] ?? []) as $story) {
+    $count = is_array($story) ? count((array) ($story['photos'] ?? [])) : 0;
+    if ($count < 1 || $count > MAX_STORY_PHOTOS) {
+        fail(400, 'Stories: every story needs 1 to 5 photos.');
     }
 }
 write_store('content', $content);

@@ -1,3 +1,5 @@
+import { compressPhoto, compressVideo, upload, UnsupportedError } from "./media.js";
+
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 const el = (tag, props = {}, ...children) => {
@@ -12,6 +14,7 @@ const DAYS = [["", "Not shown"], ["Mo-Su", "Every day"], ["Mo-Sa", "Monday to Sa
 const SUB = { item: "sub-category", titleKey: "title", fields: [{ key: "title", label: "Name" }, { key: "text", label: "Sub text", type: "textarea" }] };
 const SCHEMA = [
   { id: "bookings", label: "Bookings", render: () => renderBookings() },
+  { id: "media", label: "Photos & videos", render: () => renderMedia() },
   { id: "general", label: "Hero & intro", fields: [
     { key: "hero.location", label: "Location (hero, bottom left)" },
     { key: "hero.role", label: "Role (hero, bottom left)" },
@@ -38,17 +41,24 @@ const SCHEMA = [
     ] },
   ] },
   { id: "stories", label: "Stories", fields: [
-    { key: "stories.title", label: "Section title" },
-    { key: "stories.items", label: "Story frames", type: "list", item: "story", titleKey: "label", fields: [
-      { key: "label", label: "Label" },
-      { key: "image", label: "Photo", type: "image" },
-      { key: "focus", label: "Keep in view when cropped", type: "select", options: FOCUS },
+    { key: "stories.title", label: "Side title (runs down the left edge)" },
+    { key: "stories.items", label: "Stories", type: "list", item: "story", titleKey: "label", fields: [
+      { key: "label", label: "Title (centre of the frame)" },
+      { key: "captions", label: "Captions (small lines under the title)", type: "list", item: "caption", titleKey: "text", fields: [
+        { key: "text", label: "Caption" },
+      ] },
+      { key: "photos", label: "Photos: 1 fills the screen, 2 to 5 make a collage", type: "list", item: "photo", titleKey: "image", min: 1, max: 5, fields: [
+        { key: "image", label: "Photo", type: "image" },
+        { key: "focus", label: "Keep in view when cropped", type: "select", options: FOCUS },
+      ] },
       { key: "alt", label: "Photo description (for screen readers)" },
     ] },
   ] },
   { id: "reels", label: "Showreel & reels", fields: [
     { key: "showreel.title", label: "Showreel title" },
     { key: "showreel.text", label: "Showreel text", type: "textarea" },
+    { key: "showreel.video", label: "Showreel video", type: "video", poster: "showreel.poster", hint: "A new video is compressed to 720p in this browser before upload, and a cover image is made from it." },
+    { key: "showreel.poster", label: "Cover image (shown before Play)", type: "image" },
     { key: "reels.title", label: "Reels section title" },
     { key: "reels.text", label: "Reels section text", type: "textarea" },
     { key: "reels.items", label: "Instagram reels (newest first)", type: "list", item: "reel", titleKey: "url", fields: [
@@ -122,7 +132,9 @@ const SCHEMA = [
   ] },
 ];
 
-const state = { csrf: "", content: null, bookings: [], filter: "pending", saved: "", photos: [], tab: SCHEMA[0].id, open: new WeakSet(), forced: false };
+const state = { csrf: "", content: null, bookings: [], filter: "pending", saved: "", media: [], free: null, tab: SCHEMA[0].id, open: new WeakSet(), forced: false };
+// Top-level content key → admin tab label, to say where a photo is used.
+const SECTION_OF = Object.fromEntries(SCHEMA.flatMap((s) => (s.fields || []).filter((f) => f.key).map((f) => [f.key.split(".")[0], s.label])));
 const getPath = (obj, path) => path.split(".").reduce((o, k) => o[k], obj);
 const setPath = (obj, path, value) => {
   const keys = path.split(".");
@@ -248,8 +260,8 @@ $$(".pw__toggle").forEach((btn) =>
 /* ---------- Editor ---------- */
 async function openApp() {
   if (!state.content) {
-    const [content, photos, { bookings }] = await Promise.all([api("content.php"), api("content.php?photos"), api("booking.php?all")]);
-    Object.assign(state, { content, photos, bookings, saved: JSON.stringify(content) });
+    const [content, { items, free }, { bookings }] = await Promise.all([api("content.php"), api("media.php"), api("booking.php?all")]);
+    Object.assign(state, { content, media: items, free, bookings, saved: JSON.stringify(content) });
   }
   $(".auth").hidden = true;
   $(".app").hidden = false;
@@ -274,10 +286,10 @@ function renderTabs() {
   );
 }
 
-function renderEditor() {
+function renderEditor(keepScroll = false) {
   const section = SCHEMA.find((s) => s.id === state.tab);
   $(".editor").replaceChildren(el("h1", { textContent: section.label }), section.render ? section.render() : renderFields(section.fields, state.content));
-  scrollTo(0, 0);
+  if (!keepScroll) scrollTo(0, 0);
 }
 
 function renderFields(fields, obj) {
@@ -321,20 +333,12 @@ function renderInput(field, obj, onTitle) {
     onTitle?.(v);
     updateStatus();
   };
+  if (field.type === "image" || field.type === "video") return renderMediaInput(field, obj, onTitle);
   let control;
   if (field.type === "textarea") {
     control = el("textarea", { value, rows: 3 });
   } else if (field.type === "select") {
     control = el("select", {}, ...field.options.map(([v, label]) => new Option(label, v, false, v === value)));
-  } else if (field.type === "image") {
-    const preview = el("img", { src: `../${value}`, alt: "" });
-    const photoName = (path) => path.split("/").pop().replace(/\.\w+$/, "").replaceAll("-", " ");
-    control = el("select", {}, ...state.photos.map((p) => new Option(photoName(p), p, false, p === value)));
-    control.addEventListener("change", () => {
-      preview.src = `../${control.value}`;
-      update(control.value);
-    });
-    return el("label", { className: "field field--image" }, el("span", { textContent: field.label }), el("span", { className: "picker" }, preview, control));
   } else {
     control = el("input", { value, type: field.input || "text", placeholder: field.placeholder || "" });
   }
@@ -355,8 +359,51 @@ function renderInput(field, obj, onTitle) {
   return el("div", { className: "field" }, label, hint);
 }
 
+// Photo or video picker with an upload button; uploads are compressed in the browser first.
+function renderMediaInput(field, obj, onTitle) {
+  const type = field.type === "video" ? "video" : "photo";
+  const value = getPath(obj, field.key) ?? "";
+  const preview = type === "video" ? el("video", { src: `../${value}`, muted: true, preload: "metadata" }) : el("img", { src: `../${value}`, alt: "" });
+  const select = el("select", {}, ...mediaOf(type).map((p) => new Option(fileName(p), p, false, p === value)));
+  select.setAttribute("aria-label", field.label);
+  const choose = (path) => {
+    preview.src = `../${path}`;
+    setPath(obj, field.key, path);
+    onTitle?.(path);
+    updateStatus();
+  };
+  select.addEventListener("change", () => choose(select.value));
+  const input = el("input", { type: "file", accept: `${type === "video" ? "video" : "image"}/*`, hidden: true });
+  const status = el("span", { className: "hint" });
+  const button = el("button", { type: "button", className: "btn", textContent: `Upload new ${type}` });
+  button.addEventListener("click", () => input.click());
+  input.addEventListener("change", async () => {
+    const [file] = input.files;
+    input.value = "";
+    button.disabled = true;
+    try {
+      const { path, poster } = await addMedia(file, (text) => (status.textContent = text));
+      choose(path);
+      if (poster && field.poster) setPath(obj, field.poster, poster);
+      renderEditor(true);
+      toast(`${type === "video" ? "Video" : "Photo"} uploaded. Save changes to show it on the website.`);
+    } catch (err) {
+      status.textContent = "";
+      button.disabled = false;
+      toast(err.message);
+    }
+  });
+  const controls = el("span", { className: "picker__controls" }, select, el("span", { className: "picker__upload" }, button, status));
+  const box = el("div", { className: "field" }, el("span", { className: "field__label", textContent: field.label }), el("div", { className: "picker" }, preview, controls), input);
+  if (field.hint) box.append(el("p", { className: "hint", textContent: field.hint }));
+  return box;
+}
+
 function newItem(fields) {
-  return Object.fromEntries(fields.map((f) => [f.key, f.type === "list" ? [] : f.type === "image" ? state.photos[0] || "" : f.type === "select" ? f.options[2][0] : ""]));
+  return Object.fromEntries(fields.map((f) => [f.key,
+    f.type === "list" ? Array.from({ length: f.min || 0 }, () => newItem(f.fields))
+      : f.type === "image" ? mediaOf("photo")[0] || ""
+        : f.type === "select" ? f.options[2][0] : ""]));
 }
 
 function renderList(field, items) {
@@ -364,6 +411,7 @@ function renderList(field, items) {
   const count = el("span", { className: "list__count" });
   const draw = (focusItem) => {
     count.textContent = `${items.length}`;
+    add.hidden = items.length >= (field.max ?? Infinity);
     body.replaceChildren(...items.map((item, i) => renderCard(field, items, item, i, draw)));
     if (!items.length) body.append(el("p", { className: "hint", textContent: `No ${field.item}s yet.` }));
     if (focusItem) body.children[items.indexOf(focusItem)]?.querySelector(".card__body input, .card__body textarea")?.focus();
@@ -381,7 +429,8 @@ function renderList(field, items) {
 }
 
 function renderCard(field, items, item, i, redraw) {
-  const titleOf = () => item[field.titleKey] || `New ${field.item}`;
+  const titleIsPhoto = field.fields.find((f) => f.key === field.titleKey)?.type === "image";
+  const titleOf = () => (titleIsPhoto && item[field.titleKey] ? fileName(item[field.titleKey]) : item[field.titleKey]) || `New ${field.item}`;
   const open = state.open.has(item);
   const toggle = el("button", { type: "button", className: "card__toggle", textContent: titleOf() });
   toggle.setAttribute("aria-expanded", open);
@@ -420,8 +469,114 @@ function renderCard(field, items, item, i, redraw) {
       toggle,
       action("Move up", "↑", () => move(i - 1), i === 0),
       action("Move down", "↓", () => move(i + 1), i === items.length - 1),
-      action("Remove", "✕", remove)),
+      action("Remove", "✕", remove, items.length <= (field.min || 0))),
     cardBody);
+}
+
+/* ---------- Photos & videos ---------- */
+const fileName = (path) => path.split("/").pop().replace(/\.\w+$/, "").replace(/-[0-9a-f]{6}$/, "").replaceAll("-", " ");
+const mediaOf = (type) => state.media.filter((m) => m.type === type).map((m) => m.path);
+const fileSize = (bytes) => (bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} KB` : `${(bytes / 1e6).toFixed(bytes < 1e7 ? 1 : 0)} MB`);
+
+// Compresses, uploads and refreshes the library. Videos also get a cover image.
+async function addMedia(file, report) {
+  if (!/^(image|video)\//.test(file.type)) throw new Error(`“${file.name}” is not a photo or video.`);
+  let poster;
+  if (file.type.startsWith("video/")) {
+    try {
+      ({ video: file, poster } = await compressVideo(file, (p) => report(`Compressing ${Math.round(p * 100)}%`)));
+    } catch (err) {
+      if (!(err instanceof UnsupportedError)) throw err;
+      if (file.type !== "video/mp4" || !confirm(`This browser cannot compress videos (Chrome on a computer can). Upload the original ${fileSize(file.size)} file anyway?`)) {
+        throw new Error("Upload cancelled.");
+      }
+    }
+  } else {
+    report("Compressing…");
+    file = await compressPhoto(file);
+  }
+  const send = async (f, what) => {
+    const res = await upload(f, state.csrf, (p) => report(`Uploading ${what}${Math.round(p * 100)}%`));
+    Object.assign(state, { media: res.items, free: res.free });
+    return res.path;
+  };
+  const path = await send(file, "");
+  return { path, poster: poster && (await send(poster, "cover ")) };
+}
+
+// Where each file is used in the content being edited: path → set of tab labels.
+function usedIn() {
+  const used = new Map();
+  const walk = (value, section) => {
+    if (value && typeof value === "object") Object.values(value).forEach((v) => walk(v, section));
+    else used.set(value, (used.get(value) || new Set()).add(section));
+  };
+  Object.entries(state.content).forEach(([key, value]) => walk(value, SECTION_OF[key] || key));
+  return used;
+}
+
+async function deleteMedia(body, question) {
+  if (isDirty()) return toast("Save your changes first, then delete.");
+  if (!confirm(question)) return;
+  try {
+    const res = await api("media.php", body);
+    Object.assign(state, { media: res.items, free: res.free });
+    toast(`Deleted ${res.deleted} file${res.deleted === 1 ? "" : "s"} from the server. The space is free again.`);
+  } catch (err) {
+    toast(err.message);
+  }
+  renderEditor(true);
+}
+
+function renderMedia() {
+  const used = usedIn();
+  const uploads = state.media.filter((m) => !m.builtIn);
+  const unused = uploads.filter((m) => !used.has(m.path));
+  const input = el("input", { type: "file", accept: "image/*,video/*", multiple: true, hidden: true });
+  const status = el("p", { className: "hint", role: "status" });
+  const add = el("button", { type: "button", className: "btn btn--primary", textContent: "Upload photos or videos" });
+  add.addEventListener("click", () => input.click());
+  input.addEventListener("change", async () => {
+    const files = [...input.files];
+    input.value = "";
+    add.disabled = true;
+    let done = 0;
+    for (const [i, file] of files.entries()) {
+      try {
+        await addMedia(file, (text) => (status.textContent = `${i + 1} of ${files.length} · ${file.name}: ${text}`));
+        done++;
+      } catch (err) {
+        toast(err.message);
+      }
+    }
+    renderEditor(true);
+    if (done) toast(`${done} file${done === 1 ? "" : "s"} uploaded. Choose them in any photo field.`);
+  });
+  const cleanup = el("button", { type: "button", className: "btn", textContent: `Delete unused uploads (${unused.length})`, disabled: !unused.length });
+  cleanup.addEventListener("click", () => deleteMedia({ action: "cleanup" }, `Delete ${unused.length} unused uploaded file(s) from the server for good?`));
+
+  const tiles = state.media.map((m) => {
+    const where = [...(used.get(m.path) || [])];
+    const thumb = m.type === "video" ? el("video", { src: `../${m.path}`, muted: true, preload: "metadata" }) : el("img", { src: `../${m.path}`, alt: "", loading: "lazy" });
+    const info = el("figcaption", {},
+      el("strong", { textContent: fileName(m.path) }),
+      el("span", { className: "hint", textContent: `${m.type === "video" ? "Video" : "Photo"} · ${fileSize(m.size)} · ${m.builtIn ? "Built-in" : "Uploaded"}` }),
+      el("span", { className: where.length ? "badge" : "hint", textContent: where.length ? `Used in ${where.join(", ")}` : "Not used" }));
+    if (!m.builtIn) {
+      const del = el("button", { type: "button", className: "btn", textContent: "Delete", disabled: where.length > 0, title: where.length ? "Choose another file where it is used, save, then delete." : "" });
+      del.addEventListener("click", () => deleteMedia({ path: m.path }, `Delete “${fileName(m.path)}” from the server for good?`));
+      info.append(del);
+    }
+    return el("figure", { className: "tile" }, thumb, info);
+  });
+  const total = uploads.reduce((sum, m) => sum + m.size, 0);
+  return el("div", { className: "media" },
+    el("p", { className: "hint", textContent: "Upload here or with “Upload new photo” in any photo field. Photos are resized to 2400 px WebP and videos to 720p MP4 in this browser before upload, so they stay small. Delete removes a file from the server for good. Built-in files come with the site code on GitHub." }),
+    el("div", { className: "bookings__bar" }, add, cleanup),
+    status,
+    el("p", { className: "hint", textContent: `Uploads: ${uploads.length} file${uploads.length === 1 ? "" : "s"}, ${fileSize(total)}${state.free ? ` · ${fileSize(state.free)} free on the server` : ""}` }),
+    input,
+    el("div", { className: "tiles" }, ...tiles));
 }
 
 /* ---------- Bookings ---------- */
