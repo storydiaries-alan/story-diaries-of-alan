@@ -59,7 +59,8 @@ No build step. Needs a web server (fetch + ES modules), not file://.
   lists, filled by `assets/js/render.js` (always via textContent).
 - `data/content.default.json`: all site text, categories, sub-categories and
   photo choices. Default/fallback content; the admin saves edits elsewhere.
-- `assets/css/style.css`: all styles. Breakpoints 900px and 560px.
+- `assets/css/style.css`: all styles. Breakpoints 900px (tablet), 700px
+  (services stack) and 560px (phone).
 - `assets/js/main.js` (module): loads + renders content, active states,
   showreel, GSAP + Lenis motion. `assets/js/booking.js`: booking form (see
   Booking below). `render.js` also builds the reels (Instagram embeds).
@@ -83,7 +84,7 @@ Real photos live in `assets/img/photos/*.webp` (full size, q78) and
 file with the same name or change the path in `index.html`.
 | Where | File(s) |
 |---|---|
-| Hero portrait: Alan, background removed (rembg `u2net_human_seg`, table edge erased, 1px edge erode), transparent WebP 859×1034. Red safelight overlay masked to the person, develops to colour on hover | `assets/img/hero-portrait.webp` |
+| Hero portrait: Alan, background removed (rembg `u2net_human_seg`, table edge erased, 1px edge erode), transparent WebP 859×1034, shown in natural colour | `assets/img/hero-portrait.webp` |
 | Film strip after intro | `thumbs/*` (all 11) |
 | Services: Photography / Videography / Reels / Marketing | `couple-laugh`, `couple-arches`, `baby-smile`, `baby-burj` |
 | Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers` + `promise-*.svg` |
@@ -160,12 +161,12 @@ them with Instagram's official embed (`embed.js`, loaded only when the
 section is near). Links are validated (site and server). Automatic "latest
 reels" would need a Meta app + Instagram API token: owner chose manual links.
 
-## Visual concept: darkroom
-Photos start under red "safelight" (red multiply over grayscale) and develop
-into full colour: CSS `.dev` + `--dev` (0 → 1, registered with `@property`).
-Services develop when active; promise and story slides develop on scroll
-(GSAP); film strip frames develop on hover. Also: page film grain, camera
-viewfinder over stories, instant-print frames on promises.
+## Visual concept
+Photos always show in natural colour (owner: no red tint on photos). Motion
+is zoom: services crossfade with a slow zoom-out, promise and story slides
+wipe in zoomed and keep zooming while pinned (GSAP). `.media` = crop frame.
+Also: page film grain, camera viewfinder over stories, instant-print frames
+on promises, red only in type, buttons and accents.
 
 ## Decisions log
 - 2026-12-11: Repo created and connected to Claude. Project guide added.
@@ -189,6 +190,9 @@ viewfinder over stories, instant-print frames on promises.
 - 2026-12-21: Owner's portrait in the hero (cut-out, red overlay). Booking
   system with admin confirmation replaces the WhatsApp-only enquiry form.
   Instagram reels section (manual links).
+- 2026-12-22: Red "darkroom" tint removed from all photos (hero, services,
+  slides, film strip, footer): owner found it unattractive. Zoom kept.
+  Tablet layout pass (768–1180px).
 
 ## Progress / next steps
 - [x] Build first version and preview.

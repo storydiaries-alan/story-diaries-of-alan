@@ -35,14 +35,8 @@ body::after {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Darkroom: photos wait under red safelight, then develop (--dev 0 → 1) */
-@property --dev { syntax: "<number>"; inherits: true; initial-value: 1; }
-.dev { --dev: 1; position: relative; overflow: hidden; }
-.dev img { filter: grayscale(calc(1 - var(--dev))) contrast(calc(1.3 - var(--dev) * .3)); }
-.dev::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: var(--red); mix-blend-mode: multiply; opacity: calc((1 - var(--dev)) * .92);
-}
+/* Photo frame: crops its image (zoom effects scale the image inside) */
+.media { position: relative; overflow: hidden; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; color: var(--red); }
 .sign { font-family: var(--sign); font-weight: 400; text-transform: none; letter-spacing: 0; }
@@ -113,12 +107,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
   font-size: .5em; color: var(--white); white-space: nowrap;
 }
 .hero__portrait {
-  --dev: 0; position: absolute; bottom: 0; right: 7vw; z-index: 2; height: 88%; aspect-ratio: 859 / 1034;
-  mask-image: linear-gradient(to top, transparent, #000 16%); transition: --dev 1.4s var(--ease);
+  position: absolute; bottom: 0; right: 7vw; z-index: 2; height: 88%; aspect-ratio: 859 / 1034;
+  mask-image: linear-gradient(to top, transparent, #000 16%);
 }
-.hero__portrait:hover { --dev: 1; }
 .hero__portrait img { width: 100%; height: 100%; }
-.hero__portrait::after { mask: url("../img/hero-portrait.webp") center / 100% 100% no-repeat; } /* safelight only on the person */
 .hero__meta, .hero__tag { position: absolute; bottom: var(--pad); z-index: 3; color: var(--white); }
 .hero__meta { left: var(--pad); }
 .hero__tag { right: var(--pad); max-width: 24ch; text-align: right; }
@@ -140,11 +132,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
 /* Services: sticky media + scrolling list */
 .services { display: grid; grid-template-columns: 1fr 1fr; }
 .services__media { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.services__media .dev, .services__media img, .promise__bg, .story img, .footer__bg, .footer__bg img {
+.services__media .media, .services__media img, .promise__bg, .story img, .footer__bg, .footer__bg img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
-.services__media .dev { --dev: 0; opacity: 0; transition: opacity .8s var(--ease), --dev 1.6s var(--ease) .4s; }
-.services__media .dev.is-active { --dev: 1; opacity: 1; }
+.services__media .media { opacity: 0; transition: opacity .8s var(--ease); }
+.services__media .media.is-active { opacity: 1; }
 .services__media img { scale: 1.08; transition: scale 1.6s var(--ease); }
 .services__media .is-active img { scale: 1; }
 .services__list { padding: 20vh var(--pad) 30vh; }
@@ -179,7 +171,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
   display: flex; flex-direction: column;
 }
 .promise:nth-of-type(even) .promise__photo { rotate: -2deg; }
-.promise__photo .dev { flex: 1; }
+.promise__photo .media { flex: 1; }
 .promise__photo img { width: 100%; height: 100%; object-fit: cover; }
 .promise__photo figcaption { padding: .5rem .2rem .7rem; font: 1.6rem/1 var(--sign); color: var(--red); }
 .motion .promises { position: relative; height: 100svh; }
@@ -238,8 +230,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
 .motion .strip__track { animation: strip 70s linear infinite; }
 .strip:hover .strip__track { animation-play-state: paused; }
 @keyframes strip { to { transform: translateX(-50%); } }
-.strip .dev { --dev: 0; margin-right: .6rem; transition: --dev .9s var(--ease); }
-.strip .dev:nth-child(3n + 1), .strip .dev:hover { --dev: 1; }
+.strip .media { margin-right: .6rem; }
 .strip img { height: clamp(150px, 26vh, 260px); width: auto; }
 
 /* Showreel */
@@ -307,7 +298,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
 
 /* Footer */
 .footer { position: relative; overflow: hidden; isolation: isolate; padding: 22vh var(--pad) 2rem; }
-.footer__bg { --dev: .12; z-index: -1; opacity: .45; }
+.footer__bg { z-index: -1; }
+.footer__bg img { filter: brightness(.33); mask-image: linear-gradient(transparent 15%, #000 85%); }
 .footer__title { font-size: clamp(3rem, 10vw, 10rem); line-height: .95; max-width: 9em; margin-bottom: 3rem; }
 .footer__title em { color: var(--white); }
 .footer__grid {
@@ -397,17 +389,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
 @media (max-width: 900px) {
   .nav__links { display: none; }
   .hero__title { top: 13svh; }
-  .hero__portrait { right: 50%; translate: 50% 0; height: 68%; }
+  .hero__portrait { right: 50%; translate: 50% 0; height: 60%; }
   .hero__tag { display: none; }
-  .services { grid-template-columns: 1fr; }
-  .services__media { height: 45svh; z-index: 1; }
   .promise { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; padding-top: 11vh; text-align: center; justify-items: center; }
   .promise__photo { grid-column: 1; grid-row: 1; height: 44svh; margin-bottom: 2rem; }
   .promise h2 { align-self: start; font-size: clamp(2.6rem, 12vw, 5rem); }
   .promise p { margin-top: 1rem; }
   .motion .viewfinder { inset: 12vh 1rem 6vh; }
-  .services__list { padding: 6vh var(--pad) 20vh; }
-  .service { min-height: 45svh; }
   .edit { --ph: min(520px, 62svh); grid-template-columns: 1fr; padding-bottom: 10vh; }
   .edit__phone { grid-column: 1; justify-self: center; top: 12svh; }
   .step:nth-child(n) { grid-column: 1; text-align: left; align-items: start; justify-content: end; min-height: 80svh; position: relative; z-index: 1; }
@@ -420,7 +408,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; colo
   .book { grid-template-columns: 1fr; padding: 12vh var(--pad); }
   .book__head { position: static; }
 }
+@media (max-width: 700px) {
+  .services { grid-template-columns: 1fr; }
+  .services__media { height: 45svh; z-index: 1; }
+  .services__list { padding: 6vh var(--pad) 20vh; }
+  .service { min-height: 45svh; }
+}
 @media (max-width: 560px) {
+  .hero__portrait { height: 68%; }
   .booking__form, .session { grid-template-columns: 1fr; }
   .hero__meta { font-size: .65rem; }
 }

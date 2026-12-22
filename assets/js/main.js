@@ -16,7 +16,7 @@ function watchActive(items, onChange) {
 
 function initServices() {
   const services = $$(".service");
-  const media = $$(".services__media .dev");
+  const media = $$(".services__media .media");
   watchActive(services, (i) => {
     setActive(services, i);
     setActive(media, i);
@@ -101,7 +101,7 @@ function initMotion() {
   track.append(...[...track.children].map((frame) => frame.cloneNode(true)));
 
   // Pinned full-bleed slides: each next slide wipes up over the previous one,
-  // then its photo develops from red safelight to full colour
+  // then its photo slowly zooms in while it holds
   const pinSlides = (section, slides) => {
     const tl = gsap.timeline({
       scrollTrigger: { trigger: section, start: "top top", end: () => `+=${innerHeight * slides.length}`, pin: true, scrub: true, invalidateOnRefresh: true },
@@ -113,8 +113,7 @@ function initMotion() {
         const heading = $("h2", slide);
         if (heading) tl.from(heading, { yPercent: 60, ease: "none" }, "<");
       }
-      const photo = slide.classList.contains("dev") ? slide : $(".dev", slide);
-      tl.fromTo(photo, { "--dev": 0 }, { "--dev": 1, ease: "none" });
+      tl.to($(slide.matches(".media") ? "img" : ".media img", slide), { scale: 1.1, ease: "none" });
     });
   };
   pinSlides($(".promises"), $$(".promise"));

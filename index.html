@@ -49,8 +49,8 @@
         <span class="hero__line">Diaries</span>
         <span class="hero__sign sign">of Alan</span>
       </h1>
-      <!-- Portrait: cut-out photo (transparent WebP). Red safelight overlay, develops to colour on hover. -->
-      <div class="hero__portrait dev"><img src="assets/img/hero-portrait.webp" alt="Portrait of Alan Ramesh" width="859" height="1034" fetchpriority="high"></div>
+      <!-- Portrait: cut-out photo (transparent WebP) -->
+      <div class="hero__portrait"><img src="assets/img/hero-portrait.webp" alt="Portrait of Alan Ramesh" width="859" height="1034" fetchpriority="high"></div>
       <p class="hero__meta"><span data-c="hero.location"></span><br><span data-c="hero.role"></span></p>
       <p class="hero__tag" data-c="hero.tagline"></p>
       <span class="hero__scroll" aria-hidden="true">Scroll</span>
@@ -69,26 +69,26 @@
       <p class="intro__note" data-c="intro.note"></p>
     </section>
 
-    <!-- Film strip: frames sit under red safelight and develop on hover -->
+    <!-- Film strip: loops sideways -->
     <div class="strip" aria-hidden="true">
       <div class="strip__track">
-        <span class="dev"><img src="assets/img/thumbs/couple-arches.webp" alt="" width="780" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/baby-smile.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/maternity-walk.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/couple-flowers.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/baby-bike.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/couple-canal.webp" alt="" width="780" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/couple-laugh.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/maternity-portrait.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/baby-birthday.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/maternity-scan.webp" alt="" width="347" height="520" loading="lazy"></span>
-        <span class="dev"><img src="assets/img/thumbs/baby-burj.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/couple-arches.webp" alt="" width="780" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/baby-smile.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/maternity-walk.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/couple-flowers.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/baby-bike.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/couple-canal.webp" alt="" width="780" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/couple-laugh.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/maternity-portrait.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/baby-birthday.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/maternity-scan.webp" alt="" width="347" height="520" loading="lazy"></span>
+        <span class="media"><img src="assets/img/thumbs/baby-burj.webp" alt="" width="347" height="520" loading="lazy"></span>
       </div>
     </div>
 
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="services__media" aria-hidden="true">
-        <template><figure class="dev"><img alt=""></figure></template>
+        <template><figure class="media"><img alt=""></figure></template>
       </div>
       <div class="services__list">
         <p class="eyebrow" id="services-title" data-c="services.label"></p>
@@ -109,7 +109,7 @@
         <article class="promise">
           <img class="promise__bg" alt="" width="1920" height="1080">
           <figure class="promise__photo">
-            <span class="dev"><img width="1334" height="2000" loading="lazy"></span>
+            <span class="media"><img width="1334" height="2000" loading="lazy"></span>
             <figcaption></figcaption>
           </figure>
           <h2></h2>
@@ -120,7 +120,7 @@
 
     <section class="stories" id="stories" aria-labelledby="stories-title">
       <template>
-        <figure class="story dev">
+        <figure class="story media">
           <img loading="lazy">
           <figcaption></figcaption>
         </figure>
@@ -194,7 +194,7 @@
   </main>
 
   <footer class="footer" id="contact">
-    <div class="footer__bg dev" aria-hidden="true"><img src="assets/img/photos/couple-flowers.webp" alt="" width="1334" height="2000" loading="lazy"></div>
+    <div class="footer__bg media" aria-hidden="true"><img src="assets/img/photos/couple-flowers.webp" alt="" width="1334" height="2000" loading="lazy"></div>
     <h2 class="footer__title"><span data-c="contact.title"></span> <em data-c="contact.highlight"></em></h2>
     <button class="btn btn--red btn--lg" type="button" data-enquiry data-c="contact.button"></button>
     <div class="footer__grid">
