@@ -95,7 +95,7 @@ file with the same name or change the path in `index.html`.
 | Hero portrait: Alan, background removed (rembg `u2net_human_seg`, table edge erased, 1px edge erode), transparent WebP 859×1034, shown in natural colour | `assets/img/hero-portrait.webp` |
 | Film strip after intro | `thumbs/*` (all 11) |
 | Services: Photography / Videography / Reels / Marketing | `couple-laugh`, `couple-arches`, `baby-smile`, `baby-burj` |
-| Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers` + `promise-*.svg` |
+| Promise slides (instant-print frames over abstract bg) | `baby-birthday`, `maternity-scan`, `couple-flowers`, `couple-laugh` (4th: Editing based on client selection) + `promise-*.svg` |
 | Stories: Couples / Maternity / Little Ones / Portraits (collage of 5) | `couple-canal`, `maternity-walk`, `baby-bike`; Portraits: `maternity-portrait`, `couple-laugh`, `baby-smile`, `couple-arches`, `baby-birthday` |
 | Showreel (content `showreel.video` / `showreel.poster`) | `assets/video/showreel.mp4` (temporary: full 15.7 s crane/commercial clip, 720p 50fps H.264 CRF 28, ~0.8 MB, no audio: source audio was near-silent) + `photos/showreel-poster.webp` |
 | Phone screen / Footer | `baby-smile` / `couple-flowers` |
