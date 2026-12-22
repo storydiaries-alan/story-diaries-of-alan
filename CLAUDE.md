@@ -44,7 +44,8 @@ work without it.
   Shoot, Corporate Shoot: owner's wording), Videography (Corporate
   Videography, Event and Live coverage, Reel for Social Media, Mobile
   Videography), Content editing and Ai Video
-  editing (owner's wording; delivered within hours), Social Growth (was Digital Marketing). Photo/video source files are delivered.
+  editing (owner's wording; delivered within hours), Digital Marketing (briefly
+  renamed Social Growth, owner switched back). Photo/video source files are delivered.
 - Contact: +971 52 162 8585 (WhatsApp) · storydiariesofalan@gmail.com ·
   instagram.com/story_diaries_of_alan
 - Colours: black base `#070707`, red text `#e3262f`, white `#f4f1ea`.
